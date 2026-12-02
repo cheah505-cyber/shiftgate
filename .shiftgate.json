@@ -1,0 +1,6 @@
+{
+  "ignorePaths": ["test/fixtures"],
+  "rules": {
+    "SG-DOC-05": { "severity": "FAIL" }
+  }
+}

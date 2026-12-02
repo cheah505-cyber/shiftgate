@@ -1,0 +1,25 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+coverage/
+
+# Runtime & OS noise
+.DS_Store
+Thumbs.db
+*.log
+
+# Local secrets & environment
+.env
+.env.*
+!.env.example
+
+# Local AI agent state & overrides (keep repo vendor-neutral)
+*.local.md
+.claude/
+.codex/
+.gemini/
+.serena/
+.cursor/
+.opencode/
+.zcode/
+.context-mode/
