@@ -1,7 +1,7 @@
 ---
 handoff_version: "2"
 status: "PAUSED"
-updated_at: "2026-12-03T14:48:05+08:00"
+updated_at: "2026-12-03T15:14:46+08:00"
 work_unit_id: "SG-009-V020-RELEASED"
 phase: "Shiftgate v0.2.0 released; seed-trial recruitment started"
 owner: "none"
@@ -20,7 +20,7 @@ touched_paths: "none"
 blocked_by: "none"
 running_processes: "none"
 external_responsibilities: "none"
-work_started_from: "1f97e21c5ca573fd6c930730e50c6303a75982af"
+work_started_from: "60f03ebee21fa4e2179ae5e5c182de6a18b41e47"
 monitoring_provider: "none"
 monitoring_target: "none"
 expected_interval_minutes: "none"
@@ -58,6 +58,7 @@ stale_after_minutes: "none"
 - The owner approved committing and pushing this handoff and the article. Obtain approval before any further publication or external-service changes.
 - 2026-12-03: Added the GitHub Discussion link to both article languages. With owner approval, published in order: [掘金](https://juejin.cn/spost/7714709418308157503) (success screen), [CSDN](https://blog.csdn.net/WillCheah/article/details/171812513) (success screen, under review), and [dev.to](https://dev.to/willcheah/same-git-commit-different-contexts-why-two-coding-agents-diverge-378j) (published article page). GitHub Discussion API reported zero comments before publication; Reddit feedback remains unverified because the reader does not support the site.
 - 2026-12-03: [Reid's dev.to comment](https://dev.to/willcheah/same-git-commit-different-contexts-why-two-coding-agents-diverge-378j#comment-3ngk8) proposed comparing instruction files actually loaded by outgoing and incoming agents; a reply was posted. The owner chose a manual, optional handoff record as a candidate for future iteration, with evidence provenance distinguishing observed loads, inferred files, and unknowns. Continue collecting user opinions in comments; do not count the suggestion as a completed seed trial or commit it to v0.2.1 without validation.
+- 2026-12-03: Read-only Shiftgate pilot: this OpenCode session received both the workspace-parent and project `AGENTS.md` as session instructions. The owner supplied a Codex desktop session's self-report: it saw the project instruction in a user message and could not determine whether the parent file was automatically loaded. These are different evidence types, not proof the parent was excluded. Defer deeper verification unless user feedback or an actual conflict warrants it; do not count this as an external seed trial.
 
 ## 2. Next Action & Acceptance
 
@@ -66,6 +67,7 @@ stale_after_minutes: "none"
 3. Confirm AHP retirement with the project owner before archiving `agent-handoff-protocol` and deprecating `agent-handoff-cli` on npm. The AHP main checkout was clean at last inspection, and previously reported edits could not be verified.
 4. Scope `v0.2.1` from seed-trial feedback plus two small housekeeping items: strip leading `./` from `package.json` `bin.shiftgate`, and bump CI actions (`actions/checkout`, `actions/setup-node`) off the Node 20 deprecation warning.
 5. Gather comments on the optional manual instruction-file record; validate demand and how evidence can be recorded before prioritizing implementation. Acceptance for any future design: distinguish observed, inferred, and unknown; do not claim inferred files were actually loaded.
+6. At the next session, resume the seed-trial collection; the owner checks comments manually every day. No automatic monitoring is configured.
 
 Acceptance: at least half of the seed trials discover one real hidden contamination issue on the first `doctor` run, and the noisiest default rule (if any) is identified before shipping `v0.2.1`.
 
@@ -82,6 +84,7 @@ git status -sb
 
 - 2026-12-03 before publication: `git diff --check` passed; a Python assertion found exactly two Discussion links in the bilingual article.
 - 2026-12-03: Browser showed 掘金 publication success, CSDN publication success pending review, and the live dev.to article page. Chinese editor content and English preview were checked against the saved draft before publication.
+- 2026-12-03: Before commit `60f03eb`, `node --test` reported 86 PASS. After the push, `node bin/shiftgate.mjs check . --strict` reported 9 PASS, 0 WARN, 0 FAIL on the clean worktree. The parent offline memory check passed locally with remote state unverified.
 - 2026-12-03: `git status -sb` showed `main...origin/main`, modified `HANDOFF.md`, and untracked `docs/SHIFTGATE-V020-ARTICLE.md`. README commit `1f97e21` was pushed; Reddit's displayed comment contained the trial command and Discussion link. `check .` fails `GIT_STATE` for the untracked article under `PAUSED`; no new functional tests were run.
 - 2026-12-03: the saved article matched the owner's supplied draft byte-for-byte (`cmp` exit 0). `git diff --check` passed. `node bin/shiftgate.mjs check .` returned **8 PASS, 1 FAIL (exit 1)** because the article is untracked while the handoff is `PAUSED`.
 - 2026-12-03: `npm view shiftgate@0.2.0 version --json` returned `["0.2.0"]`. The article was checked against the release README, relevant code and four Agent documentation pages; its final bilingual draft was reviewed in chat. No new functional tests were run for the article.
