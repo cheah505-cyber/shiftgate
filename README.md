@@ -20,7 +20,7 @@ Target: /path/to/repo (repo root: /path/to/repo)
 [PASS] SG-DOC-02  Global skills hygiene
 [WARN] SG-DOC-03  Parent-directory bubbling & entry conflicts (1 finding)
        - [WARN] parent-instruction-bubbling: /path/to/AGENTS.md
-         Hint: Move parent workspace control files to a sibling directory so child repos have no ancestor AGENTS.md/CLAUDE.md.
+         Hint: Confirm whether this parent file is intentionally shared with every child repository, then verify whether each agent actually loads it. Do not move it as a generic fix; only relocate or scope it when the sharing is unintended.
 [PASS] SG-DOC-04  Black-box global memory & Layer-2 gitignore
 [PASS] SG-DOC-05  Code-layer runtime boundaries
 [PASS] SG-DOC-06  Handoff & summary context budgets
@@ -28,7 +28,7 @@ Target: /path/to/repo (repo root: /path/to/repo)
 Summary: 0 FAIL, 1 WARN, 5 PASS, 0 SKIP (exit 0)
 ```
 
-Paths in this captured output have been replaced. After the parent file was moved away, the warning cleared (`0 FAIL, 0 WARN, 6 PASS`). A parent instruction file is not necessarily a problem: it may be an intentional shared rule.
+Paths in this captured output have been replaced. After the parent file was moved away, the warning cleared (`0 FAIL, 0 WARN, 6 PASS`). That only shows the scan checks for file existence; it does not prove any agent had loaded the file. A parent instruction file may be an intentional shared rule, so confirm the intent and each agent's actual loading behavior before changing the layout.
 
 ## Level 0 — 30-second read-only check
 
@@ -59,7 +59,7 @@ node bin/shiftgate.mjs doctor
 |---|---|
 | `SG-DOC-01` | L0 global instruction contamination and source-of-truth hygiene |
 | `SG-DOC-02` | Global skill duplication, broken symlinks, and repo-skill leakage |
-| `SG-DOC-03` | Parent-directory instruction bubbling and dual-entry conflicts |
+| `SG-DOC-03` | Parent-directory instruction file detection and dual-entry conflicts |
 | `SG-DOC-04` | Black-box global memory writers and the global gitignore baseline |
 | `SG-DOC-05` | Recursive code-layer runtime pollution (mixed lockfiles, `Bun.*`, `Deno.*`) |
 | `SG-DOC-06` | Context-rot bloat in entry, handoff, and summary files |

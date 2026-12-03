@@ -25,6 +25,7 @@ Static file map for the Shiftgate repository. Do not store dynamic progress or s
 | [docs/ROADMAP-AND-EXECUTION.md](./docs/ROADMAP-AND-EXECUTION.md) | Prioritized execution order (Phase 0 → Phase 4), guardrails, and acceptance criteria | Read when deciding what to execute next |
 | [docs/DOCTOR-SPEC.md](./docs/DOCTOR-SPEC.md) | `shiftgate doctor` v0.1 specification (`SG-DOC-01`..`06`, CLI flags, config, exit codes, JSON/terminal formats, test matrix) | Read before implementing or testing `shiftgate doctor` |
 | [docs/DESIGN-AND-STRATEGY.md](./docs/DESIGN-AND-STRATEGY.md) | Naming, 1a–1d architecture, 6 seed `doctor` rules, Open-Core strategy, trade-offs | Read when designing CLI specs, naming, or commercial boundaries |
+| [docs/AI-SAFETY-DESIGN.md](./docs/AI-SAFETY-DESIGN.md) | Draft: multi-agent handoff trust boundaries, three threat scenarios, safety-option comparison, minimal next step and acceptance criteria | Read before proposing security features or changing handoff-safety wording |
 | [docs/RESEARCH-2026-12-01.md](./docs/RESEARCH-2026-12-01.md) | Sourced 2026-12-01 research on mainstream harnesses, standards, memory frameworks, and academic papers | Read when citing external harness behavior or checking `UNVERIFIED` boundaries |
 
 ## CLI Implementation (`shiftgate` v0.2.0 — Level 0 + Level 1)

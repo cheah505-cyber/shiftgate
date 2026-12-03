@@ -170,7 +170,7 @@ Every finding emitted by any rule MUST contain:
   - Ancestor directories strictly above `repoRoot` up to and including `homeDir` (if `repoRoot` is inside `homeDir`; if outside `homeDir`, stop at filesystem root)
   - Instruction filenames checked: `AGENTS.md`, `AGENTS.override.md`, `CLAUDE.md`, `GEMINI.md`
 - **Detection Logic**:
-  1. **`parent-instruction-bubbling`**: For each ancestor directory strictly above `repoRoot` (walking upward to `homeDir`), if any of the checked instruction files exists → emit `WARN` with its absolute path and note that Claude Code, OpenCode, and Gemini CLI concatenate ancestor files while Codex stops at `repoRoot`.
+  1. **`parent-instruction-bubbling`**: For each ancestor directory strictly above `repoRoot` (walking upward to `homeDir`), if any of the checked instruction files exists → emit `WARN` with its absolute path. The finding reports file existence only: it must not claim that any specific agent loaded the file, because loading depends on the tool, version, and configuration. Message and hint must ask the user to confirm intentional sharing and verify actual loading behavior; relocating the file is not a universal fix.
   2. **`dual-entry-conflict`**: Inside `repoRoot` itself, if BOTH `AGENTS.md` and `CLAUDE.md` exist AND neither is a symlink to the other AND `CLAUDE.md` is NOT a thin pointer (`<= 5` non-empty lines referencing `AGENTS.md`, e.g. `@AGENTS.md`) → emit `WARN`.
 - **False-Positive Allowlist**:
   - Thin pointer `CLAUDE.md` (`<= 5` non-empty lines containing `AGENTS.md`) is accepted cleanly with zero warning.
@@ -289,8 +289,8 @@ Single UTF-8 JSON object written to `stdout` (schema version `0.1`):
       "severity": "WARN",
       "path": "/abs/path/to/parent/AGENTS.md",
       "line": null,
-      "message": "Parent directory instruction file bubbles past git root in Claude Code, OpenCode, and Gemini CLI while Codex stops at repo root.",
-      "hint": "Move parent workspace control files to a sibling directory so child repos have no ancestor AGENTS.md/CLAUDE.md."
+      "message": "Found a parent-directory instruction file above the repository root. Whether it affects an agent depends on the tool, version, and configuration: some may concatenate ancestor instruction files while others stop at the repository root. This scan does not confirm that any agent loaded it.",
+      "hint": "Confirm whether this parent file is intentionally shared with every child repository, then verify whether each agent actually loads it. Do not move it as a generic fix; only relocate or scope it when the sharing is unintended."
     }
   ]
 }
@@ -319,7 +319,7 @@ Target: /path/to/repo (repo root: /path/to/repo)
 [PASS] SG-DOC-02  Global skills hygiene
 [WARN] SG-DOC-03  Parent-directory bubbling & entry conflicts (1 finding)
        - [WARN] parent-instruction-bubbling: /path/to/AGENTS.md
-         Hint: Move parent workspace control files to a sibling directory...
+         Hint: Confirm whether this parent file is intentionally shared with every child repository...
 [PASS] SG-DOC-04  Black-box global memory & Layer-2 gitignore
 [PASS] SG-DOC-05  Code-layer runtime boundaries
 [PASS] SG-DOC-06  Handoff & summary context budgets

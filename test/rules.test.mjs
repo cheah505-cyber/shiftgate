@@ -162,6 +162,37 @@ test("SG-DOC-03 true positives: parent bubbling and dual entry conflict", () => 
   assert.ok(findings.every((item) => item.severity === "WARN"));
 });
 
+test("SG-DOC-03 intentionally shared parent instruction is reported as a signal, not a defect", () => {
+  const root = tempDir();
+  const home = path.join(root, "home");
+  const repoRoot = path.join(home, "Projects", "shared");
+  write(path.join(repoRoot, ".git", "HEAD"), "ref: refs/heads/main\n");
+  write(path.join(home, "Projects", "AGENTS.md"), "# shared workspace rules\n");
+  const findings = doc03.run(makeCtx(home, repoRoot));
+  const parent = findings.find(
+    (item) => item.code === "parent-instruction-bubbling",
+  );
+  assert.ok(parent);
+  assert.equal(parent.severity, "WARN");
+  assert.match(parent.hint, /intentionally shared/i);
+  assert.match(parent.hint, /actually loads? it/i);
+  assert.match(parent.hint, /do not move it as a generic fix/i);
+});
+test("SG-DOC-03 parent finding states that file existence does not confirm loading", () => {
+  const root = tempDir();
+  const home = path.join(root, "home");
+  const repoRoot = path.join(home, "Projects", "unconfirmed");
+  write(path.join(repoRoot, ".git", "HEAD"), "ref: refs/heads/main\n");
+  write(path.join(home, "Projects", "AGENTS.md"), "# parent workspace\n");
+  const findings = doc03.run(makeCtx(home, repoRoot));
+  const parent = findings.find(
+    (item) => item.code === "parent-instruction-bubbling",
+  );
+  assert.ok(parent);
+  assert.match(parent.message, /does not confirm that any agent loaded it/i);
+  assert.doesNotMatch(parent.message, /Claude Code|OpenCode|Gemini CLI|Codex/);
+  assert.doesNotMatch(parent.message, /bubbles past the git root/i);
+});
 test("SG-DOC-03 zero false positives: clean ancestors and thin CLAUDE pointer", () => {
   const root = tempDir();
   const home = path.join(root, "home");
