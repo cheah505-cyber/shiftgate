@@ -1,14 +1,16 @@
 # Shiftgate
 
-Vendor-neutral isolation check-up and lightweight handoff gate for repositories worked on by multiple coding agents — Claude Code, Codex, Gemini CLI, OpenCode, Cursor, Copilot, and ZCode.
+The same Git repository and commit can give different coding agents different context: they may discover different instruction files or load different user-level configuration.
 
-Shiftgate is **not** a vector memory store. It audits the structure around your agents: leaked global instructions, duplicated or repo-scoped skills, parent-directory instruction bubbling, black-box memory writers, mixed runtimes, and bloated handoff files. It also checks that a fresh session can recover from disk alone.
+Shiftgate is a vendor-neutral CLI that checks for signs of these differences and other workspace hygiene issues, including parent-directory instructions, global configuration, and mixed runtimes. It also offers an optional file-based handoff for switching agents or sessions.
 
-You can use `doctor` on its own. The Level 1 handoff contract is optional.
+Use `doctor` on its own for a read-only check; the handoff workflow is optional. Shiftgate is not a vector memory store and does not control your agents.
 
 ## What a run looks like
 
-Claude Code, OpenCode, and Gemini CLI read instruction files in the directories above your repository; Codex stops at the Git root. One shared `AGENTS.md` in a workspace folder therefore changes how some agents behave in every child repo while others ignore it. `shiftgate doctor` names the file:
+Coding agents differ in how they discover instruction files above a repository. The filenames and lookup boundaries depend on the tool, version, and configuration. A parent-directory instruction file may therefore affect some agents or sessions but not others.
+
+In this captured run, `shiftgate doctor` identified an `AGENTS.md` above the repository root:
 
 ```text
 shiftgate doctor v0.2.0
@@ -26,18 +28,24 @@ Target: /path/to/repo (repo root: /path/to/repo)
 Summary: 0 FAIL, 1 WARN, 5 PASS, 0 SKIP (exit 0)
 ```
 
-This is captured output with the paths replaced. After removing the parent file, the same run reported `0 FAIL, 0 WARN, 6 PASS`.
+Paths in this captured output have been replaced. After the parent file was moved away, the warning cleared (`0 FAIL, 0 WARN, 6 PASS`). A parent instruction file is not necessarily a problem: it may be an intentional shared rule.
 
 ## Level 0 — 30-second read-only check
 
-`doctor` itself writes no files and changes no configuration. On first use, `npx`
-downloads the package into the npm cache. By default, `doctor` reads agent
+Requires **Node.js 24 or newer**. `doctor` itself writes no files and changes no
+configuration. On first use, `npx` may download the package into the npm cache.
+By default, `doctor` reads agent
 configuration in your home directory and audits the current repository. Use
 `--no-host` to run only repository checks.
 
 ```sh
 npx shiftgate doctor
 ```
+
+Used at least two coding agents in the same repository? Help shape the next
+release by sharing a redacted first-run result in our
+[seed trial discussion](https://github.com/cheah505-cyber/shiftgate/discussions/1).
+Zero findings and failed runs are useful feedback too.
 
 From a local checkout:
 
