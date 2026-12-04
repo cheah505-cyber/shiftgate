@@ -5,7 +5,7 @@
   "license": "MIT",
   "type": "module",
   "bin": {
-    "shiftgate": "./bin/shiftgate.mjs"
+    "shiftgate": "bin/shiftgate.mjs"
   },
   "files": [
     "bin/",
