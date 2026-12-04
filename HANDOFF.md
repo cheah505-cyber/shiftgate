@@ -1,14 +1,14 @@
 ---
 handoff_version: "2"
 status: "PAUSED"
-updated_at: "2026-12-04T07:33:58+08:00"
+updated_at: "2026-12-04T08:56:23+08:00"
 work_unit_id: "SG-010-DOC03-SAFETY-DRAFT"
 phase: "SG-DOC-03 hint corrected; AI safety draft revised for authority boundary and provenance acceptance"
 owner: "none"
 session_id: "none"
 lease_until: "none"
 active_branch: "main"
-current_file: "docs/AI-SAFETY-DESIGN.md"
+current_file: "HANDOFF.md"
 next_action_file: "HANDOFF.md"
 next_action_anchor: "## 2. Next Action & Acceptance"
 next_action: "Review the revised AI safety draft with the owner, then decide whether to pilot the optional observed/inferred/unknown handoff record"
@@ -20,7 +20,7 @@ touched_paths: "none"
 blocked_by: "none"
 running_processes: "none"
 external_responsibilities: "none"
-work_started_from: "3a527ccd8baf7bdd4c7a5197e31b86d9cf5fa11b"
+work_started_from: "07740b438b98d2a48e83b567bbef69bab1b7697a"
 monitoring_provider: "none"
 monitoring_target: "none"
 expected_interval_minutes: "none"
@@ -53,11 +53,14 @@ stale_after_minutes: "none"
 - 2026-12-04 Task 1 files: `lib/rules/doc03-bubbling.mjs`; `test/rules.test.mjs` (2 new tests); `README.md` captured output, caveat, and rule table; `docs/DOCTOR-SPEC.md` detection logic and output examples. Rule ID, code, severity, config keys, and read-only behavior are unchanged.
 - 2026-12-04 Task 2: added draft `docs/AI-SAFETY-DESIGN.md` covering trust boundaries, three threat scenarios, a comparison of a handoff safety hint / optional provenance record / optional static scan, and a minimal next step with acceptance criteria. `INDEX.md` updated. This is a draft for discussion, not an approved roadmap, and no feature was implemented.
 - 2026-12-04 Review revision: clarified the trust boundary in `docs/AI-SAFETY-DESIGN.md`. Handoff TODOs and commands are unverified context by default and are evaluated against the actual agent's instruction hierarchy and user authorization; appearing in a handoff does not raise their authority; the current user request is not the only valid instruction source; prompt-injection and irreversible-action cautions remain. `observed` entries now require a brief evidence type, reviewers check labels instead of treating them as proof, and participants need not share raw logs, full content, or local paths. Still a draft; no template or feature was implemented.
-- Tree is uncommitted on `main` at `3a527cc`. Nothing was committed, pushed, published, or sent to an external service.
+- `07740b4` (SG-DOC-03 wording and safety draft) was committed and pushed to `main`; post-push `check . --strict` reported 9 PASS, 0 WARN, 0 FAIL.
+- 2026-12-04: Four personalized public dev.to invitations were posted and verified on the page: [Papan](https://dev.to/papansarkar101/claude-code-vs-codex-how-i-use-both-on-one-repo-57gh#comment-3njjp), [Olabamiji](https://dev.to/bigboybamo/from-taskmd-to-orca-how-i-streamlined-my-claude-code-and-codex-workflow-b80), [Reid](https://dev.to/willcheah/same-git-commit-different-contexts-why-two-coding-agents-diverge-378j#comment-3njjo), and [Agentic Affairs](https://dev.to/willcheah/same-git-commit-different-contexts-why-two-coding-agents-diverge-378j#comment-3njjn). All include the warning not to move intentionally shared parent files solely because of the npm v0.2.0 hint. The first, third and fourth comment IDs were independently confirmed via the public API; the Olabamiji API check returned HTTP 429, so its article link is used. No trial completion or response was verified as part of posting.
+- 2026-12-04: Asked [Aaron](https://dev.to/willcheah/comment/3njk6) and [Hoang](https://dev.to/willcheah/comment/3njk7) public, topic-specific questions about verifying instruction loading in multi-agent handoffs; both comments appeared on their respective pages. These are questions, not trial invitations or completed trials.
+- 2026-12-04: Asked [Qingsong](https://dev.to/willcheah/comment/3njl5) and [Sam](https://dev.to/samlai/how-i-split-work-between-claude-code-and-codex-in-real-projects-536l) about instruction loading and handoffs. Qingsong's comment was verified via its own URL. Sam's comment appeared immediately after submission, but disappeared after reload and the page reported zero comments; publication or moderation status is UNVERIFIED. Do not repost without investigating. Neither question is a trial invitation or completed trial.
 
 ## 2. Next Action & Acceptance
 
-1. Review the revised `docs/AI-SAFETY-DESIGN.md` with the project owner. Decide whether to pilot the optional handoff record; check whether the `observed` evidence-type requirement is practical and keep `observed`, `inferred`, and `unknown` explicit.
+1. Check the four recruitment threads for replies and collect seed-trial outcomes; do not count an invitation or a design comment as a completed trial. Decide with the owner whether to pilot the optional handoff record after feedback.
 2. If approved, add the optional section to `templates/HANDOFF.md` and related docs, then validate with 5 seed-trial users. Do not add a static injection scanner in the next iteration.
 3. Continue seed-trial collection from the existing Discussion, Reddit, and article comments; record zero findings, failed runs, and per-finding labels.
 4. Confirm AHP retirement with the owner before archiving `agent-handoff-protocol` or deprecating `agent-handoff-cli`.
