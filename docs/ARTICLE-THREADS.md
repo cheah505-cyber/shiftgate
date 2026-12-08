@@ -51,6 +51,11 @@ treat their state as `UNVERIFIED` until a human opens the page.
 | LinkedIn | 安全文章（动态） | No stable post URL |
 | 安全客 | 安全文章（待审） | https://www.anquanke.com/contribute/manager |
 
+Migration notice state (2026-12-08): the three CSDN articles each carry the dated note at
+the top, confirmed on their public pages. The three 掘金 articles do **not** yet: the
+browser session there is signed out, so that edit is pending a login. Their public pages
+were read anonymously and contain no mention of Shiftgate.
+
 ## Related
 
 - All three AHP articles carry a dated migration note at the top (added 2026-12-08):
