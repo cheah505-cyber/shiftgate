@@ -1,9 +1,9 @@
 ---
 handoff_version: "2"
 status: "PAUSED"
-updated_at: "2026-12-08T14:30:10+08:00"
+updated_at: "2026-12-08T14:33:29+08:00"
 work_unit_id: "SG-010-DOC03-SAFETY-DRAFT"
-phase: "AHP retired and 0.2.1 released; the handoff-record pilot is the only open work"
+phase: "0.2.2 prepared and pushed but unpublished; handoff-record pilot needs external participants"
 owner: "none"
 session_id: "none"
 lease_until: "none"
@@ -11,9 +11,9 @@ active_branch: "main"
 current_file: "HANDOFF.md"
 next_action_file: "HANDOFF.md"
 next_action_anchor: "## 2. Next Action & Acceptance"
-next_action: "Run the handoff-record pilot with 5 participants, recording per entry whether the section was filled, the evidence type named, and any label corrections"
-acceptance: "The pilot records 5 participants with evidence types and reviewer label checks; no further release happens without separate owner approval"
-last_verified_at: "2026-12-08T14:30:10+08:00"
+next_action: "Owner publishes 0.2.2 from f4ffde0 with the npm OTP, then recruits 5 pilot participants from the people who already replied on dev.to"
+acceptance: "npm serves 0.2.2 with the new template and 5 participants return a filled or explicitly empty instruction-sources record with evidence types; no release beyond 0.2.2 happens without separate approval"
+last_verified_at: "2026-12-08T14:33:29+08:00"
 last_verified_command: "node --test"
 started_at: "none"
 touched_paths: "none"
@@ -49,6 +49,7 @@ stale_after_minutes: "none"
 
 ## 1. Pause Point
 
+- 2026-12-08: `0.2.2` is prepared and pushed as `f4ffde0` but **not published**: version in `package.json` and `lib/config.mjs`, 3 test assertions, 2 `INDEX.md` labels, and the README sample re-captured with the 0.2.2 CLI (byte-identical to the documented block). `node --test` → 89 pass; `npm pack --dry-run` → 21 files, CLI mode 0755. Session temporary directories under `/tmp` (clone, patch, tarballs, fixtures, npm cache) were deleted after the codex-skill rollback list was copied into the untracked `NOTES.local.md`.
 - 2026-12-08: AHP retirement is complete. The owner ran `npm deprecate agent-handoff-cli "Moved to shiftgate: https://github.com/cheah505-cyber/shiftgate"`; both published versions (`0.0.0-stage`, `0.1.1`) and the package-level field now carry it, and `latest` still resolves to `0.1.1` (nothing was unpublished or deleted). `cheah505-cyber/agent-handoff-protocol` is archived (`isArchived=true`); its README pointer stays readable and is now accurate. Rollback if ever needed: unarchive the repository and clear the message with `npm deprecate agent-handoff-cli ""`.
 - 2026-12-08: All four owner-requested follow-ups were started. (1) The live dev.to article (English only, `0` Chinese characters in its body) now carries an "Update (2026-12-08)" note under the 0.2.0 capture; `PUT /articles/5172883` → 200, the public API reports `edited_at=2026-12-08T06:25:15Z`, and the note renders on the public page while the original captured output stays as recorded. (2) `templates/HANDOFF.md` gained an optional `## 4. Instruction sources` section with `observed` / `inferred` / `unknown` labels and an explicit statement that file existence does not show loading; `README.md`, `docs/LEVEL1-SPEC.md`, and `docs/AI-SAFETY-DESIGN.md` were updated, a test was added, and `check` still does not validate the section. This is unreleased: npm 0.2.1 predates it. (3) Host fixes: `~/Projects/tools/memory-backup.mjs` restored to 0755; `~/.config/git/ignore` recreated and `core.excludesFile` set; the 8 duplicate symlinks in `~/.codex/skills` were removed after recording their targets. Host `doctor` dropped from 10 WARN to 1 WARN (the expected parent file). (4) AHP: `agent-handoff-protocol` README and README.zh-CN.md now carry an archived pointer to Shiftgate (commit `74d07bd`, pushed; the repo's own `check` passed 11 PASS / 0 FAIL on a clean tree). `npm deprecate agent-handoff-cli` could not complete because the account uses `auth-and-writes` 2FA and the CLI needs interactive web auth; the repository is not archived yet so the README claim stays true.
 - 2026-12-08: `shiftgate@0.2.1` is released. The owner ran `npm publish` from `947cf64` (`PUT 202`, exit 0); the registry now serves `latest=0.2.1` with shasum `5f2abd03dcebc413bba8221f41bc10cc19d22fd6` and `gitHead` `947cf64`. Tag `v0.2.1` (annotated, `947cf64`) is pushed, and [GitHub release v0.2.1](https://github.com/cheah505-cyber/shiftgate/releases/tag/v0.2.1) is published. `0.2.0` remains installable.
@@ -76,14 +77,14 @@ stale_after_minutes: "none"
 
 ## 2. Next Action & Acceptance
 
-AHP is retired and `0.2.1` is released; the handoff-record template is committed but unreleased. No further release is planned without a new approval.
+AHP is retired; `0.2.1` is public and `0.2.2` is prepared but unpublished. No further release is planned without a new approval.
 
-0. Run the handoff-record pilot with 5 participants and record for each: whether the section was filled, the evidence type named per `observed` entry, and any label corrections after review. Do not treat a label as proof.
-1. Decide whether to prepare a 0.2.2 release for the template change, or hold it until pilot feedback is in.
+0. Owner: run `npm publish` from `f4ffde0` in a terminal (the `auth-and-writes` OTP is required). Then verify `npm view shiftgate version` and `npx --yes shiftgate@0.2.2 init --dry-run` shows the optional §4 section.
+1. Recruit 5 pilot participants from people who already replied on dev.to, and ask each for one real handoff: fill or explicitly empty the §4 table, name an evidence type for every `observed` entry, and say which labels they changed after review. Record zero-fill answers as results, not failures.
 2. Unchanged: continue collecting seed-trial outcomes from the Discussion, Reddit, and article comments, recording zero findings, failed runs, and per-finding labels.
 3. Outside this repository: the Omarchy installer may recreate the removed `~/.codex/skills` symlinks on upgrade; recheck `doctor` after system updates.
 
-Acceptance: the pilot records 5 participants with evidence types and reviewer label checks; no release happens without separate owner approval.
+Acceptance: npm serves `0.2.2` with the new template, and the pilot records 5 participants with evidence types and reviewer label checks; no release beyond `0.2.2` happens without separate owner approval.
 
 ## 3. Recovery Commands
 
@@ -98,6 +99,7 @@ In shells spawned by the ZCode AppImage, mise shims fail with `ZCode.AppImage is
 
 ## 4. Last Verification
 
+- 2026-12-08 `0.2.2` preparation (Node 24.23.0): `node bin/shiftgate.mjs --version` → `shiftgate 0.2.2`; the README code block is byte-identical to a fresh captured run on a throwaway fixture; `node --test` → 89 pass, 0 fail; `npm pack --dry-run` → 21 files with the CLI at mode 0755. Not verified: publishing, CI on `f4ffde0`, and `npx` from the registry.
 - 2026-12-08 AHP retirement (Node 24.23.0): `npm view agent-handoff-cli deprecated` → `"Moved to shiftgate: https://github.com/cheah505-cyber/shiftgate"`; the registry JSON shows both `0.0.0-stage` and `0.1.1` carrying it; `gh repo view` → `isArchived=true`; the archived README still returns the pointer text. Not verified: installing `agent-handoff-cli` after deprecation (only the metadata was read).
 - 2026-12-08 after the four follow-ups (Node 24.23.0): `node --test` → 89 pass (one new template test); `check . --strict` → 0 FAIL, 0 WARN, 9 PASS; a fresh `init` into a temporary directory then `check` → 0 FAIL, 0 WARN, 7 PASS, 2 SKIP; host `doctor` → 0 FAIL, 1 WARN, 5 PASS, 0 SKIP (was 10 WARN); global gitignore probe in a throwaway repository → `git status` empty and `git check-ignore` resolving `.serena/`, `.claude/worktrees/`, `*.local.md` to `~/.config/git/ignore`. AHP clone: `npm test` → 28 pass, `ahp check` → 0 FAIL, 1 WARN (shallow-clone skip), 11 PASS after the commit. Not verified: `npm deprecate` (blocked on 2FA) and the archive action.
 - 2026-12-08 after release (Node 24.23.0): `npm view shiftgate dist-tags` → `{"latest":"0.2.1"}`; `npm view shiftgate@0.2.1` → shasum `5f2abd03dcebc413bba8221f41bc10cc19d22fd6`, `gitHead` `947cf644c99503aa9199c62e35586a12b5dc71d5`; in a temporary directory with an empty npm cache, `npx --yes --package shiftgate@0.2.1 -- shiftgate --version` → `shiftgate 0.2.1` and `doctor --no-host` → `0 FAIL, 0 WARN, 3 PASS, 3 SKIP (exit 0)`; the installed copy's `bin/shiftgate.mjs` is mode 0755; `npx --package shiftgate@0.2.0 -- shiftgate --version` → `shiftgate 0.2.0`. `gh release view v0.2.1` → published, not draft, not prerelease. The CI workflow does not run on tag pushes, so the tag itself has no separate run; `947cf64` passed CI before the tag.
@@ -119,7 +121,7 @@ In shells spawned by the ZCode AppImage, mise shims fail with `ZCode.AppImage is
 
 ## 5. Open Risks
 
-- `0.2.1` is live on npm and GitHub, but its published tarball predates the optional §4 template change on `main`, so `npx shiftgate@0.2.1 init` still writes the older handoff file until a 0.2.2 release.
+- `0.2.1` is public and its tarball predates the optional §4 template change; `0.2.2` is prepared on `main` but unpublished, so `npx shiftgate@0.2.1 init` still writes the older handoff file until the owner publishes.
 - The AHP repository is archived and its npm package deprecated; the only remaining AHP-like surface is the historical tag history, which is intentionally left in place.
 - Removing the `~/.codex/skills` symlinks assumes Codex reads `~/.agents/skills`; targets are recorded in this session's report, and the Omarchy installer may recreate them on upgrade.
 - Publishing needs an OTP because the npm account uses `auth-and-writes` 2FA; it must be entered by the owner in their own terminal and never shared in chat.
