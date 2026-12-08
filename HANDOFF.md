@@ -1,9 +1,9 @@
 ---
 handoff_version: "2"
 status: "PAUSED"
-updated_at: "2026-12-08T14:12:12+08:00"
+updated_at: "2026-12-08T14:18:58+08:00"
 work_unit_id: "SG-010-DOC03-SAFETY-DRAFT"
-phase: "v0.2.1 pushed with green CI; tag, npm publish, and GitHub release await separate approval"
+phase: "v0.2.1 released on npm and GitHub; next is seed-trial collection and the optional handoff-record decision"
 owner: "none"
 session_id: "none"
 lease_until: "none"
@@ -11,9 +11,9 @@ active_branch: "main"
 current_file: "HANDOFF.md"
 next_action_file: "HANDOFF.md"
 next_action_anchor: "## 2. Next Action & Acceptance"
-next_action: "Owner approves tagging v0.2.1, publishing to npm (the owner enters the OTP), and creating the GitHub release"
-acceptance: "npm and GitHub both serve 0.2.1 and an installed copy runs it; nothing is tagged, published, or released without separate owner approval"
-last_verified_at: "2026-12-08T14:12:12+08:00"
+next_action: "Decide with the owner whether to add a dated update note to the live dev.to article and whether to pilot the optional handoff record"
+acceptance: "The dev.to article decision is recorded and, if approved, the article carries a dated note pointing at 0.2.1; any handoff-record pilot is scoped with 5 seed-trial users before code changes"
+last_verified_at: "2026-12-08T14:18:58+08:00"
 last_verified_command: "node --test"
 started_at: "none"
 touched_paths: "none"
@@ -49,6 +49,7 @@ stale_after_minutes: "none"
 
 ## 1. Pause Point
 
+- 2026-12-08: `shiftgate@0.2.1` is released. The owner ran `npm publish` from `947cf64` (`PUT 202`, exit 0); the registry now serves `latest=0.2.1` with shasum `5f2abd03dcebc413bba8221f41bc10cc19d22fd6` and `gitHead` `947cf64`. Tag `v0.2.1` (annotated, `947cf64`) is pushed, and [GitHub release v0.2.1](https://github.com/cheah505-cyber/shiftgate/releases/tag/v0.2.1) is published. `0.2.0` remains installable.
 - 2026-12-08: `main` was pushed to `origin/main` (`6d0779b..40085f7`) and [CI run 47998936829](https://github.com/cheah505-cyber/shiftgate/actions/runs/47998936829) on `40085f7` completed with `success`. GitHub login was verified as `cheah505-cyber` (scopes `gist`, `read:org`, `repo`, `workflow`); npm login was verified as `cheah505`, the only owner of `shiftgate`. The npm account's 2FA mode is `auth-and-writes`, so publishing needs an OTP the owner must enter in their own terminal. Nothing has been tagged or published.
 - 2026-12-08: Posted the owner-approved reply to [Agentic Affairs' 3o3om](https://dev.to/willcheah/comment/3o3om) as comment [`3o86j`](https://dev.to/willcheah/comment/3o86j) from the owner's signed-in Chrome. Publication is confirmed three ways: `POST /comments` → HTTP 200, the public comment API lists `3o86j` with `parent=3o3om` at `2026-12-08T06:07:56Z`, and its own public page returns HTTP 200 with the text and author. The standalone `3o3om` page did not re-render the new reply after a reload; that is a rendering delay on that page, not moderation, because the API and the reply's own page both serve it. Reply `3o3op` was intentionally left unanswered. Design discussion only, not a completed seed trial.
 - 2026-12-08: Takeover checks on `6d0779b`: `node --test` → 88 pass. `check .` → 1 FAIL, 8 PASS, because `bin/shiftgate.mjs` lost its executable bit (index `100755`, disk `0644`) when the whole `~/Projects` tree was rewritten on 2026-12-07 21:00; no other tracked executable in the git repositories under `~/Projects` is affected. The bit was restored to 0755 with owner approval on 2026-12-08; the handoff records were committed as `1797551`. Host `doctor` now reports 10 WARN (8 `duplicate-skill-symlink` under `~/.codex/skills`, 1 `missing-global-gitignore`, 1 expected `SG-DOC-03`); `doctor --no-host` is unchanged at 0 FAIL, 1 WARN.
@@ -73,16 +74,14 @@ stale_after_minutes: "none"
 
 ## 2. Next Action & Acceptance
 
-The bump is on `origin/main` with green CI. Each tag, publish, and release still needs its own approval.
+`0.2.1` is released on npm and GitHub. No further release is planned without a new approval.
 
-0. Owner: approve the release sequence. Then tag `v0.2.1` and create the GitHub release, or hold if the seed-trial signal should come first.
-1. Owner: run `npm publish` in a private terminal (the `auth-and-writes` 2FA OTP is required and must not be shared in chat). Then verify `npm view shiftgate version` and `npx --yes shiftgate@0.2.1 --version`.
-2. After 0.2.1 is on npm, decide with the owner whether to add a dated update note to the live dev.to article, whose body still prints the old "move the file" hint. Do not repost existing comments.
-3. Decide with the owner whether to pilot the optional handoff record, possibly together with a repository-local intent declaration. If approved, add the optional section to `templates/HANDOFF.md` and related docs and validate it with 5 seed-trial users; do not add a static injection scanner in the next iteration.
-4. Outside this repository and owner's call: recreate the Layer-2 global gitignore and review the duplicate skill symlinks under `~/.codex/skills`; both wait for the owner to confirm the exact changes.
-5. Unchanged: confirm AHP retirement with the owner before archiving `agent-handoff-protocol` or deprecating `agent-handoff-cli`; continue collecting seed-trial outcomes from the Discussion, Reddit, and article comments, recording zero findings, failed runs, and per-finding labels.
+0. Decide with the owner whether to add a dated update note to the live dev.to article, whose body still prints the old "move the file" hint. Do not repost existing comments, and do not count a reply as a completed trial.
+1. Decide with the owner whether to pilot the optional handoff record, possibly together with a repository-local intent declaration. If approved, add the optional section to `templates/HANDOFF.md` and related docs and validate it with 5 seed-trial users; do not add a static injection scanner in the next iteration.
+2. Outside this repository and owner's call: recreate the Layer-2 global gitignore and review the duplicate skill symlinks under `~/.codex/skills`; both wait for the owner to confirm the exact changes.
+3. Unchanged: confirm AHP retirement with the owner before archiving `agent-handoff-protocol` or deprecating `agent-handoff-cli`; continue collecting seed-trial outcomes from the Discussion, Reddit, and article comments, recording zero findings, failed runs, and per-finding labels.
 
-Acceptance: CI passes on the pushed `main`; no tag, publish, or release happens without a separate owner approval. For any handoff-record pilot, each `observed` entry names an evidence type and reviewers do not treat a label as proof.
+Acceptance: the dev.to article decision is recorded and, if approved, the article carries a dated note pointing at `0.2.1`; any handoff-record pilot is scoped with 5 seed-trial users before code changes, and each `observed` entry names an evidence type that reviewers do not treat as proof.
 
 ## 3. Recovery Commands
 
@@ -97,6 +96,7 @@ In shells spawned by the ZCode AppImage, mise shims fail with `ZCode.AppImage is
 
 ## 4. Last Verification
 
+- 2026-12-08 after release (Node 24.23.0): `npm view shiftgate dist-tags` → `{"latest":"0.2.1"}`; `npm view shiftgate@0.2.1` → shasum `5f2abd03dcebc413bba8221f41bc10cc19d22fd6`, `gitHead` `947cf644c99503aa9199c62e35586a12b5dc71d5`; in a temporary directory with an empty npm cache, `npx --yes --package shiftgate@0.2.1 -- shiftgate --version` → `shiftgate 0.2.1` and `doctor --no-host` → `0 FAIL, 0 WARN, 3 PASS, 3 SKIP (exit 0)`; the installed copy's `bin/shiftgate.mjs` is mode 0755; `npx --package shiftgate@0.2.0 -- shiftgate --version` → `shiftgate 0.2.0`. `gh release view v0.2.1` → published, not draft, not prerelease. The CI workflow does not run on tag pushes, so the tag itself has no separate run; `947cf64` passed CI before the tag.
 - 2026-12-08 after the push of `40085f7` (clean tree, Node 24.23.0): [CI run 47998936829](https://github.com/cheah505-cyber/shiftgate/actions/runs/47998936829) → `success` (job `test`); `git status -sb` → `main...origin/main` with no divergence; `npm whoami` → `cheah505`; `npm owner ls shiftgate` → `cheah505 <cheah505@gmail.com>`; `npm profile get` → `tfa.mode=auth-and-writes`. Publishing, tagging, and the npm `npx` check remain UNVERIFIED because none has run.
 - 2026-12-08 on `main` at `db28cfa` (clean tree, Node 24.23.0): `node --test` → 88 pass, 0 fail; `check . --strict` → 0 FAIL, 0 WARN, 9 PASS (exit 0); `doctor --no-host --strict` → 0 FAIL, 1 WARN, 2 PASS, 3 SKIP (exit 1, the expected parent file on this machine); `./bin/shiftgate.mjs --version` → `shiftgate 0.2.1`. Before the bump commit the same tree reported `check .` → 1 FAIL (bump files uncommitted), and the tarball packed from `main` had shasum `5f2abd03dcebc413bba8221f41bc10cc19d22fd6`, identical to the clone's. At that point CI had not yet run on `1797551` or `db28cfa` and the v2 handoff check failed only because `main` was ahead of upstream; both were resolved by the later push in the first bullet above.
 - 2026-12-08 on the main checkout at `6d0779b` (dirty: `HANDOFF.md`, `bin/shiftgate.mjs` mode), Node 24.23.0: `node --test` → 88 pass, 0 fail, 0 skipped; `check .` → 1 FAIL, 0 WARN, 8 PASS (exit 1), `GIT_STATE` naming `bin/shiftgate.mjs`; `doctor --no-host` → 0 FAIL, 1 WARN, 2 PASS, 3 SKIP (exit 0); host `doctor` → 0 FAIL, 10 WARN, 3 PASS (exit 0); `./bin/shiftgate.mjs --version` → permission denied (exit 126) before the bit was restored, then `shiftgate 0.2.0` after, with `check .` → 0 FAIL, 1 WARN, 8 PASS (exit 0); `git fsck` → no errors; `git ls-remote origin` → `main` at `6d0779b`; GitHub Actions on `6d0779b` → success.
@@ -115,7 +115,7 @@ In shells spawned by the ZCode AppImage, mise shims fail with `ZCode.AppImage is
 
 ## 5. Open Risks
 
-- `main` is pushed and its CI is green, but no tag, publish, or release has happened, so npm `latest` and the published dev.to article still show the old "move the file" hint to new users.
+- `0.2.1` is live on npm and GitHub, but the published dev.to article still prints the old "move the file" hint in its captured output, so readers of that article see wording the current release no longer emits.
 - Publishing needs an OTP because the npm account uses `auth-and-writes` 2FA; it must be entered by the owner in their own terminal and never shared in chat.
 - The parent `SG-DOC-03` warning in this checkout is expected because `/home/will/Projects/AGENTS.md` exists; it is not caused by this change.
 - `check . --strict` passes on the committed tree; `doctor --no-host --strict` exits 1 on this machine only because of the expected parent finding, and CI does not hit it.
