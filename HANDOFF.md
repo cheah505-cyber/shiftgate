@@ -1,7 +1,7 @@
 ---
 handoff_version: "2"
 status: "PAUSED"
-updated_at: "2026-12-08T14:56:43+08:00"
+updated_at: "2026-12-08T15:12:00+08:00"
 work_unit_id: "SG-010-DOC03-SAFETY-DRAFT"
 phase: "workspace flattened into _control; doctor is clean on this host; pilot and AHP cleanup remain"
 owner: "none"
@@ -11,9 +11,9 @@ active_branch: "main"
 current_file: "HANDOFF.md"
 next_action_file: "HANDOFF.md"
 next_action_anchor: "## 2. Next Action & Acceptance"
-next_action: "Collect pilot replies from the GitHub discussion and the dev.to thread, recording each participant's evidence types and label changes"
-acceptance: "5 participants return a filled or explicitly deleted instruction-sources record, each observed entry names an evidence type, and reviewer label checks are recorded"
-last_verified_at: "2026-12-08T14:56:43+08:00"
+next_action: "Delete the superseded projects-workspace repository once the owner grants the delete_repo scope, then collect pilot replies"
+acceptance: "projects-workspace is gone and only the canonical control-plane repository remains; 5 participants return a filled or deleted instruction-sources record with evidence types"
+last_verified_at: "2026-12-08T15:12:00+08:00"
 last_verified_command: "node --test"
 started_at: "none"
 touched_paths: "none"
@@ -136,6 +136,7 @@ In shells spawned by the ZCode AppImage, mise shims fail with `ZCode.AppImage is
 - Removing the `~/.codex/skills` symlinks assumes Codex reads `~/.agents/skills`; targets are recorded in this session's report, and the Omarchy installer may recreate them on upgrade.
 - Publishing needs an OTP because the npm account uses `auth-and-writes` 2FA; it must be entered by the owner in their own terminal and never shared in chat.
 - The 2026-12-08 flattening removes the long-standing `SG-DOC-03` parent warning on this machine; `doctor` and `doctor --strict` now exit 0 here. Any agent session started before the move may still hold the old parent rules in context until it restarts.
+- `projects-workspace` is archived but not yet deleted: `gh repo delete` needs the `delete_repo` scope, which this token lacks. Its content is fully preserved in `projects-agent-workspace` (22 blobs), so deletion is safe once the owner grants the scope.
 - `~/Projects` is a plain container: the only git repository under it is `_control`, whose private remote is `cheah505-cyber/projects-agent-workspace`. `projects-workspace` is archived as a superseded duplicate. `_control` runs its own CI (ubuntu + windows).
 - The AI safety document is a draft. It has not been approved, implemented, or validated with users.
 - Existing open risks remain: AHP retirement approval, Reddit/browser verification limits, and deferred `SG-DOC-01` / `02` / `04` heuristics.
