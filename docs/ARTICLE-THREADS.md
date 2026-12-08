@@ -54,8 +54,13 @@ treat their state as `UNVERIFIED` until a human opens the page.
 | 安全客 | 安全文章（待审） | https://www.anquanke.com/contribute/manager |
 
 The 2026-12-08 survey article is published on dev.to (`5213804`) and CSDN
-(`172059011`), both checked on their public pages. Its 掘金 version is held back by the
-same account restriction described below; do not retry in a loop.
+(`172059011`), both checked on their public pages. Its 掘金 version does not exist yet:
+the account restriction is still in effect, and nobody has created that draft. Only the
+older migration-note draft is saved on 掘金. Do not retry in a loop.
+
+Comment state as of 2026-12-08T11:06Z: counts are 38 / 2 / 4 / 22 / 0, and no reply is
+owed on any of them. The newest non-own comment is `3o8a4` (2026-12-08T06:59Z), which
+acknowledges the pilot call.
 
 Migration notice state (2026-12-08): the three CSDN articles and the first two 掘金
 articles carry the dated note at the top, each confirmed on its public page. The third

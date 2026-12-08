@@ -233,6 +233,8 @@ SURVEY_ROOT=/tmp/sg-survey tools/survey/run.sh
 
 The script clones each entry of `tools/survey/sample.tsv`, runs
 `doctor --no-host --json --config <empty>`, then calls `aggregate.mjs`, which
-re-verifies every finding against the clone and writes `summary.json`. Clones are
-about 500 MB for this sample and can be deleted afterwards. This directory is a
-research helper: it is outside `package.json`'s `files` allowlist and is not run in CI.
+re-verifies every finding against the clone and writes `summary.json`. The 84 clones
+came to 1.4 GB on the machine that ran this survey; a handful of large repositories
+dominate that figure, so treat it as an order of magnitude, not a guarantee. Delete the
+directory when finished. This directory is a research helper: it is outside
+`package.json`'s `files` allowlist and is not run in CI.
