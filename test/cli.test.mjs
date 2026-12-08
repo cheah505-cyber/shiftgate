@@ -42,7 +42,7 @@ test("CLI --help and --version exit 0", () => {
 
   const version = runCli(["--version"], REPO_ROOT);
   assert.equal(version.status, 0);
-  assert.equal(version.stdout.trim(), "shiftgate 0.2.1");
+  assert.equal(version.stdout.trim(), "shiftgate 0.2.2");
 });
 
 test("CLI usage errors exit 2", () => {
@@ -92,7 +92,7 @@ test("CLI --json emits a valid report and exits 0 on a clean repo", () => {
   const report = JSON.parse(result.stdout);
   assert.equal(report.schemaVersion, "0.1");
   assert.equal(report.tool, "shiftgate");
-  assert.equal(report.version, "0.2.1");
+  assert.equal(report.version, "0.2.2");
   assert.equal(report.command, "doctor");
   assert.deepEqual(report.options, { host: false, repo: true, strict: false });
   assert.equal(report.summary.status, "PASS");

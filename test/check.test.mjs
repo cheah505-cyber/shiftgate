@@ -169,7 +169,7 @@ test("check passes every applicable gate on a clean non-git fixture", () => {
   assert.equal(status, 0);
   assert.equal(report.schemaVersion, "0.2");
   assert.equal(report.command, "check");
-  assert.equal(report.version, "0.2.1");
+  assert.equal(report.version, "0.2.2");
   assert.equal(report.summary.fail, 0);
   assert.equal(report.summary.warn, 0);
   assert.equal(statusOf(report, "GIT_STATE"), "SKIP");

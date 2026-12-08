@@ -13,7 +13,7 @@ Coding agents differ in how they discover instruction files above a repository. 
 In this captured run, `shiftgate doctor` identified an `AGENTS.md` above the repository root:
 
 ```text
-shiftgate doctor v0.2.1
+shiftgate doctor v0.2.2
 Target: /path/to/repo (repo root: /path/to/repo)
 
 [PASS] SG-DOC-01  L0 global instructions
