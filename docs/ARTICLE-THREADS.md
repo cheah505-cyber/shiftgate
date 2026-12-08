@@ -53,6 +53,10 @@ treat their state as `UNVERIFIED` until a human opens the page.
 
 ## Related
 
+- All three AHP articles carry a dated migration note at the top (added 2026-12-08):
+  AHP is archived, the protocol continues as Shiftgate Level 1, and `agent-handoff-cli`
+  is deprecated. The original text is kept as published, so one article still shows the
+  old `npx agent-handoff-cli` command below the note.
 - The retired project: `cheah505-cyber/agent-handoff-protocol` (archived, read-only).
 - Its npm package `agent-handoff-cli` is deprecated with a pointer to `shiftgate`.
 - The predecessor repository is preserved, so history and the old publish plan can still
