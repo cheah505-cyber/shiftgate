@@ -1,9 +1,9 @@
 ---
 handoff_version: "2"
 status: "PAUSED"
-updated_at: "2026-12-08T14:41:58+08:00"
+updated_at: "2026-12-08T14:53:43+08:00"
 work_unit_id: "SG-010-DOC03-SAFETY-DRAFT"
-phase: "0.2.2 released on npm and GitHub; pilot calls posted, waiting for 5 replies"
+phase: "workspace flattened into _control; doctor is clean on this host; pilot and AHP cleanup remain"
 owner: "none"
 session_id: "none"
 lease_until: "none"
@@ -11,9 +11,9 @@ active_branch: "main"
 current_file: "HANDOFF.md"
 next_action_file: "HANDOFF.md"
 next_action_anchor: "## 2. Next Action & Acceptance"
-next_action: "Wait for pilot replies on the GitHub discussion and the dev.to thread, then record each participant's evidence types and label changes"
-acceptance: "5 participants return a filled or explicitly deleted instruction-sources record, each observed entry names an evidence type, and reviewer label checks are recorded"
-last_verified_at: "2026-12-08T14:41:58+08:00"
+next_action: "Decide what to do with the one unpushed AHP commit (9278618) that the archived repository can no longer accept, then keep collecting pilot replies"
+acceptance: "The AHP local commit is either exported or pushed after a temporary unarchive, and the pilot records 5 participants with evidence types; no release happens without separate owner approval"
+last_verified_at: "2026-12-08T14:53:43+08:00"
 last_verified_command: "node --test"
 started_at: "none"
 touched_paths: "none"
@@ -49,6 +49,7 @@ stale_after_minutes: "none"
 
 ## 1. Pause Point
 
+- 2026-12-08: The workspace was flattened with owner approval. `~/Projects` became a git repository tracking only governance files, then `AGENTS.md`, `INDEX.md`, `HANDOFF.md`, `README.md`, `TOOLS.md`, `项目摘要.md`, `项目摘要模板.md`, `bootstrap-projects.ps1`, `tests/`, and `tools/` were moved into `_control/` with `git mv` (`fc6ae7a`, `c59df38`); the three child repositories stay ignored. `_control/AGENTS.md` now states it applies only inside `_control`, `_control/INDEX.md` points at `../<project>`, and `bootstrap-projects.ps1` derives the workspace root from the parent of its own directory. `网安` had five live `../tools/` references; they now point at `../_control/tools/` and were committed and pushed there (`5c7304c`) after its own checks passed. No rules were inlined into child repositories: shiftgate and `网安` already carried their own discipline, and adding workspace paths to the public shiftgate repo would leak host structure.
 - 2026-12-08: `shiftgate@0.2.2` is released. The owner ran `npm publish` from `d635bef` (`PUT 202`, `info ok`, packed `shiftgate@0.2.2`); the registry now serves `latest=0.2.2` with shasum `43f17c962280891eaf557fa63cd5da0cfadfd3a1`, identical to the local build, and `gitHead=d635bef`. Tag `v0.2.2` (annotated) is pushed and [GitHub release v0.2.2](https://github.com/cheah505-cyber/shiftgate/releases/tag/v0.2.2) is published. `0.2.1` remains installable at its pinned version.
 - 2026-12-08: Pilot recruitment started. A version-agnostic call was posted to [Discussion #1](https://github.com/cheah505-cyber/shiftgate/discussions/1#discussioncomment-20225781) (comment verified through the GraphQL API: one comment, author `cheah505-cyber`, body matches). It points at `templates/HANDOFF.md` on `main` rather than a published npm version, so it does not depend on 0.2.2 being live. The prepared dev.to reply was posted once the browser came back. The browser failure was not a credentials or pairing problem: Chrome was simply not running (only ZCode's crashpad handler was alive), so the extension had nothing to connect from. Launching `google-chrome-stable` re-established it, and the reply [`3o88g`](https://dev.to/willcheah/comment/3o88g) was published under [3o3op](https://dev.to/willcheah/comment/3o3op) (`POST /comments` → 200; the public API lists it at `2026-12-08T06:38:14Z` and the tree grew from 19 to 20).
 - 2026-12-08: `0.2.2` is prepared and pushed as `f4ffde0` but **not published**: version in `package.json` and `lib/config.mjs`, 3 test assertions, 2 `INDEX.md` labels, and the README sample re-captured with the 0.2.2 CLI (byte-identical to the documented block). `node --test` → 89 pass; `npm pack --dry-run` → 21 files, CLI mode 0755. Session temporary directories under `/tmp` (clone, patch, tarballs, fixtures, npm cache) were deleted after the codex-skill rollback list was copied into the untracked `NOTES.local.md`.
@@ -102,6 +103,7 @@ In shells spawned by the ZCode AppImage, mise shims fail with `ZCode.AppImage is
 
 ## 4. Last Verification
 
+- 2026-12-08 workspace flattening (Node 24.23.0): no `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md` remains at `~/Projects`; `doctor --no-host` from `shiftgate`, `网安`, and `_control` each reports `0 FAIL, 0 WARN, 3 PASS, 3 SKIP`; full `doctor` from `shiftgate` reports `0 FAIL, 0 WARN, 6 PASS` (the long-standing parent warning is gone); `check . --strict` in `shiftgate` still `0 FAIL, 0 WARN, 9 PASS`. Backup at `/home/will/backups/projects-governance-2026-12-08.tar.gz` (14 files, 40 KB). `网安`: `check-memory.mjs` → 0 FAIL, 0 WARN; `check_handoff.py` → strict closure PASS after pushing `5c7304c`; the old `../tools/` path fails as expected. `_control` has no remote, so its history is local-only.
 - 2026-12-08 `0.2.2` release (Node 24.23.0): registry `latest=0.2.2`, `dist.shasum=43f17c962280891eaf557fa63cd5da0cfadfd3a1` (matches `npm pack` from `d635bef`), `gitHead=d635bef`; in a temporary directory with an empty npm cache, `npx --yes --package shiftgate@0.2.2 -- shiftgate --version` → `shiftgate 0.2.2`, and `init <dir> --dry-run` printed `## 4. Instruction sources (optional)` with all three labels while writing nothing; the published tarball's `package/templates/HANDOFF.md` contains the section; `npx --package shiftgate@0.2.1 -- shiftgate --version` → `shiftgate 0.2.1`. `gh release view v0.2.2` → published, not draft, not prerelease.
 - 2026-12-08 `0.2.2` preparation (Node 24.23.0): `node bin/shiftgate.mjs --version` → `shiftgate 0.2.2`; the README code block is byte-identical to a fresh captured run on a throwaway fixture; `node --test` → 89 pass, 0 fail; `npm pack --dry-run` → 21 files with the CLI at mode 0755. Not verified: publishing, CI on `f4ffde0`, and `npx` from the registry.
 - 2026-12-08 AHP retirement (Node 24.23.0): `npm view agent-handoff-cli deprecated` → `"Moved to shiftgate: https://github.com/cheah505-cyber/shiftgate"`; the registry JSON shows both `0.0.0-stage` and `0.1.1` carrying it; `gh repo view` → `isArchived=true`; the archived README still returns the pointer text. Not verified: installing `agent-handoff-cli` after deprecation (only the metadata was read).
@@ -129,7 +131,7 @@ In shells spawned by the ZCode AppImage, mise shims fail with `ZCode.AppImage is
 - The AHP repository is archived and its npm package deprecated; the only remaining AHP-like surface is the historical tag history, which is intentionally left in place.
 - Removing the `~/.codex/skills` symlinks assumes Codex reads `~/.agents/skills`; targets are recorded in this session's report, and the Omarchy installer may recreate them on upgrade.
 - Publishing needs an OTP because the npm account uses `auth-and-writes` 2FA; it must be entered by the owner in their own terminal and never shared in chat.
-- The parent `SG-DOC-03` warning in this checkout is expected because `/home/will/Projects/AGENTS.md` exists; it is not caused by this change.
-- `check . --strict` passes on the committed tree; `doctor --no-host --strict` exits 1 on this machine only because of the expected parent finding, and CI does not hit it.
+- The 2026-12-08 flattening removes the long-standing `SG-DOC-03` parent warning on this machine; `doctor` and `doctor --strict` now exit 0 here. Any agent session started before the move may still hold the old parent rules in context until it restarts.
+- `~/Projects` is now a git repository that tracks only governance files under `_control/`; the three child repositories stay ignored. `_control` has no remote, so its history is local-only and needs a separate backup decision.
 - The AI safety document is a draft. It has not been approved, implemented, or validated with users.
 - Existing open risks remain: AHP retirement approval, Reddit/browser verification limits, and deferred `SG-DOC-01` / `02` / `04` heuristics.
