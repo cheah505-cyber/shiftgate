@@ -4,7 +4,7 @@ An observational study of what `shiftgate doctor` **reports** on real public
 repositories. It measures the tool's output, not its effect on collaboration: no
 participant was interviewed and no change was made to any sampled repository.
 
-- Tool: `shiftgate` `0.2.3`
+- Tool: `shiftgate` `0.2.3` (baseline) and `0.2.4` (re-measurement on the same sample)
 - Date: 2026-12-08
 - Mode: `doctor <repo> --no-host --json --config <empty>`
 - Sample: 84 public repositories
@@ -82,7 +82,7 @@ Opportunities — how many repositories could trigger a rule at all:
 These denominators matter more than the hit counts: a rule that cannot apply to 64
 repositories cannot produce a false negative there either.
 
-## Results
+## Results (0.2.3 baseline)
 
 17 of 84 repositories (20.2 %) produced at least one finding; 67 were clean.
 
@@ -174,6 +174,38 @@ The finding text is accurate; the configuration is what makes it noise.
    maintained documents.
 4. **`SG-DOC-06` is the rule that earned its place.** Three hits, three real, zero
    noise, and a denominator small enough to explain.
+
+## Re-measurement with 0.2.4
+
+`0.2.4` implements the first three items above. The same 84 clones were re-scanned
+with the new build — same sample, same day, same verifier:
+
+| Code | 0.2.3 | 0.2.4 | What changed |
+|---|---|---|---|
+| `foreign-runtime-api` | 229 (11 repos) | 11 (3 repos) | 218 hits were in repositories that ship a Bun/Deno lockfile, or carry no JS toolchain at all |
+| `disallowed-lockfile` | 18 (9 repos) | 0 | every one was the repository declaring its own runtime |
+| `dual-entry-conflict` | 2 (2 repos) | 1 (1 repo) | `gitdiagram`'s generated Next.js stub is now exempt |
+| `multi-lockfile-dir` | 2 (2 repos) | 2 (2 repos) | unchanged, deliberately |
+| `oversized-entry-doc` | 3 (3 repos) | 3 (3 repos) | unchanged, deliberately |
+| **Total** | **254 (17 repos)** | **17 (9 repos)** | 76 of 84 repositories are now clean |
+
+All 17 remaining findings were verified on disk again, 17 of 17 true. The three
+repositories still reporting `foreign-runtime-api` — `panva/jose` (`tap/run-deno.ts`),
+`capricorn86/happy-dom` (`test/bun/Bun.test.js`), and `serverless-dns` (`src/core/deno/`,
+`src/server-deno.ts`) — use Deno or Bun **without** shipping the matching lockfile, so
+the tool cannot tell from the tree that the runtime is intended. That is now a
+question worth asking rather than a guess.
+
+`NVIDIA/auto-ontology` still reports `dual-entry-conflict`. Its split is deliberate and
+documented, but "the split is intentional" is not something a file scanner can decide;
+the hint now says so, and suppressing it automatically would hide the same shape in
+repositories where the split is accidental.
+
+One correction found during this re-measurement: the first version of the generated
+stub exemption also matched the phrase "do not edit", which appears in ordinary
+guidance (`Do not edit pyproject.toml` in `auto-ontology`'s `CLAUDE.md`). That silently
+suppressed a real conflict, so the marker set was narrowed to `BEGIN:<name>`,
+`auto-generated`, `machine-generated`, and `generated automatically`.
 
 ## Limitations
 

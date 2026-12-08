@@ -42,7 +42,7 @@ test("CLI --help and --version exit 0", () => {
 
   const version = runCli(["--version"], REPO_ROOT);
   assert.equal(version.status, 0);
-  assert.equal(version.stdout.trim(), "shiftgate 0.2.3");
+  assert.equal(version.stdout.trim(), "shiftgate 0.2.4");
 });
 
 test("CLI usage errors exit 2", () => {
@@ -92,7 +92,7 @@ test("CLI --json emits a valid report and exits 0 on a clean repo", () => {
   const report = JSON.parse(result.stdout);
   assert.equal(report.schemaVersion, "0.1");
   assert.equal(report.tool, "shiftgate");
-  assert.equal(report.version, "0.2.3");
+  assert.equal(report.version, "0.2.4");
   assert.equal(report.command, "doctor");
   assert.deepEqual(report.options, { host: false, repo: true, strict: false });
   assert.equal(report.summary.status, "PASS");
@@ -115,7 +115,10 @@ test("CLI --json emits a valid report and exits 0 on a clean repo", () => {
 
 test("SG-DOC-05 defaults to WARN and supports strict and explicit FAIL", () => {
   const repoRoot = tempRepo();
+  // Two lockfiles in one directory still reports under the default policy;
+  // a lone bun.lock no longer does, because it declares bun itself.
   write(path.join(repoRoot, "bun.lock"), "");
+  write(path.join(repoRoot, "package-lock.json"), "{}");
 
   const args = ["doctor", "--no-host", "--json"];
   const normal = runCli(args, repoRoot);
@@ -134,7 +137,7 @@ test("SG-DOC-05 defaults to WARN and supports strict and explicit FAIL", () => {
   assert.equal(report.summary.status, "FAIL");
   assert.equal(report.summary.fail, 1);
   assert.equal(report.findings[0].ruleId, "SG-DOC-05");
-  assert.equal(report.findings[0].code, "disallowed-lockfile");
+  assert.equal(report.findings[0].code, "multi-lockfile-dir");
 });
 
 test("doctor --no-host skips the global Git config lookup", () => {

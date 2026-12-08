@@ -90,7 +90,7 @@ Optional. Auto-loaded from `<repoRoot>/.shiftgate.json` (or `<targetDir>/.shiftg
 Shared text reads require a regular file of at most 1 MiB. This includes
 `.shiftgate.json`, whose top-level value must be a JSON object.
 
-- `allowedRuntimes`: array containing only `"node"`, `"bun"`, `"deno"`.
+- `allowedRuntimes`: array containing only `"node"`, `"bun"`, `"deno"`. Omitting it leaves the default guess, which `SG-DOC-05` completes from lockfiles found in the repository; providing it pins the policy and is never extended.
 - `ignorePaths`: array of non-empty relative path strings (matched as normalized POSIX path prefixes or exact segments; no third-party glob dependency).
 - `budgets.*`: positive integers (`> 0`), with `summaryFailBytes >= summaryMaxBytes`.
 - `rules.<id>.enabled`: boolean.
@@ -171,9 +171,10 @@ Every finding emitted by any rule MUST contain:
   - Instruction filenames checked: `AGENTS.md`, `AGENTS.override.md`, `CLAUDE.md`, `GEMINI.md`
 - **Detection Logic**:
   1. **`parent-instruction-bubbling`**: For each ancestor directory strictly above `repoRoot` (walking upward to `homeDir`), if any of the checked instruction files exists → emit `WARN` with its absolute path. The finding reports file existence only: it must not claim that any specific agent loaded the file, because loading depends on the tool, version, and configuration. Message and hint must ask the user to confirm intentional sharing and verify actual loading behavior; relocating the file is not a universal fix.
-  2. **`dual-entry-conflict`**: Inside `repoRoot` itself, if BOTH `AGENTS.md` and `CLAUDE.md` exist AND neither is a symlink to the other AND `CLAUDE.md` is NOT a thin pointer (`<= 5` non-empty lines referencing `AGENTS.md`, e.g. `@AGENTS.md`) → emit `WARN`.
+  2. **`dual-entry-conflict`**: Inside `repoRoot` itself, if BOTH `AGENTS.md` and `CLAUDE.md` exist AND neither is a symlink to the other AND neither file is a thin pointer AND neither file is machine-generated → emit `WARN`. A thin pointer is `<= 5` non-empty lines in **either** direction (an `AGENTS.md` that says `@CLAUDE.md` counts just as a `CLAUDE.md` that says `@AGENTS.md`). A file is treated as machine-generated when it carries a `BEGIN:<name>` HTML comment marker or an `auto-generated` / `generated automatically` / `do not edit` marker, because tooling recreates such a block and it is not a maintained second source.
 - **False-Positive Allowlist**:
-  - Thin pointer `CLAUDE.md` (`<= 5` non-empty lines containing `AGENTS.md`) is accepted cleanly with zero warning.
+  - Thin pointer in either direction (`<= 5` non-empty lines naming the other file) is accepted cleanly with zero warning.
+  - A machine-generated stub beside a substantive file is accepted cleanly.
   - Symlinked `CLAUDE.md -> AGENTS.md` (or vice versa) is accepted cleanly.
 
 ---
@@ -206,25 +207,29 @@ Every finding emitted by any rule MUST contain:
   - **Built-in skipped directories**: `.git`, `node_modules`, `dist`, `build`, `coverage`, `.next`, `.nuxt`, `.venv`, `target`, `__pycache__`, `.opencode/node_modules`.
   - User-configured `ignorePaths` are skipped (normalized POSIX relative prefix match).
 - **Detection Logic**:
+  0. **Effective `allowedRuntimes`**: when `allowedRuntimes` is absent from `.shiftgate.json` (the default `["node"]`), any `bun.lock`, `bun.lockb`, or `deno.lock` found in the walk adds that runtime to the effective set for this run. A repository shipping `bun.lock` therefore declares `bun`, and its own lockfile and API calls are not reported. When `allowedRuntimes` is written explicitly, it is used verbatim and is never extended — an explicit list is a decision, not a guess.
   1. **`disallowed-lockfile`** (`WARN` by default):
-     - If `"bun"` NOT in `allowedRuntimes`: flag any file named `bun.lock` or `bun.lockb` anywhere in the walked tree (including `.opencode/bun.lock`).
-     - If `"deno"` NOT in `allowedRuntimes`: flag any file named `deno.lock`.
+     - If `"bun"` NOT in the effective `allowedRuntimes`: flag any file named `bun.lock` or `bun.lockb` anywhere in the walked tree (including `.opencode/bun.lock`).
+     - If `"deno"` NOT in the effective `allowedRuntimes`: flag any file named `deno.lock`.
   2. **`multi-lockfile-dir`** (`WARN` by default):
      - Lockfile set: `package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`, `bun.lock`, `bun.lockb`, `deno.lock`.
      - If any single walked directory contains `>= 2` files from this set → emit a finding on that directory listing the conflicting lockfiles.
   3. **`foreign-runtime-api`** (`WARN` by default):
+     - Repository gate: only runs when the walk found a JavaScript/TypeScript toolchain — any of `package.json`, `deno.json`, `deno.jsonc`, `bunfig.toml`, `jsr.json`, `tsconfig.json`, or any file from the lockfile set. A Python or Go repository that vendors a `.js` bundle is not a JavaScript project, so the message "Node-only repository" would have been false.
+     - Vendored sources are skipped: any path segment named `vendor`, `vendors`, `third_party`, or `third-party`.
      - Scanned source files: extensions `.js`, `.mjs`, `.cjs`, `.ts`, `.mts`, `.cts`, `.jsx`, `.tsx`, plus extensionless files starting with `#!` (max file size: `1 MiB`; larger files skipped). Markdown/JSON/YAML/text files are **never** scanned.
      - Comment awareness: ignore lines that are single-line `//` comments or inside `/* ... */` block comments; honor inline suppression `shiftgate-ignore SG-DOC-05` on the same line or immediately preceding line.
-     - If `"bun"` NOT in `allowedRuntimes`, flag:
+     - If `"bun"` NOT in the effective `allowedRuntimes`, flag:
        - Line 1 shebang: `/^#!.*\bbun\b/`
        - Import/require specifier: `/\b(?:from|import\s*\(|require\s*\()\s*["']bun:/`
        - Known `Bun.*` runtime API access: `/(?<![\w.$'"`])Bun\.(serve|file|write|spawn|spawnSync|sql|sqlite|password|hash|env|argv|main|version|which|sleep|peek|Glob|Transpiler|Build|build|CryptoHasher|connect|listen)\b/`
-     - If `"deno"` NOT in `allowedRuntimes`, flag:
+     - If `"deno"` NOT in the effective `allowedRuntimes`, flag:
        - Line 1 shebang: `/^#!.*\bdeno\b/`
        - Import specifier: `/\bfrom\s+["'](?:jsr:|https:\/\/deno\.land\/)/`
        - Known `Deno.*` runtime API access: `/(?<![\w.$'"`])Deno\.(serve|readTextFile|writeTextFile|Command|env|args|exit|stat|mkdir|remove|open|connect|listen|test|version)\b/`
 - **False-Positive Allowlist**:
   - `allowedRuntimes` in `.shiftgate.json` (e.g. `["node", "bun"]`).
+  - A lockfile the repository ships for a runtime it is not otherwise allowed to use, when `allowedRuntimes` was left at its default.
   - `ignorePaths` in `.shiftgate.json` (e.g. `["test/fixtures"]`).
   - Inline comment `// shiftgate-ignore SG-DOC-05` (same line or immediately preceding line).
 
@@ -374,8 +379,8 @@ Implementation is `PASS` only when **all** of the following pass with `node --te
    - True positive: Codex `[features] memories = true`, populated `~/.serena/memories/global/note.md`, unscoped `@modelcontextprotocol/server-memory` trigger `FAIL`; missing global gitignore triggers `WARN`.
    - Zero false positive: Codex `memories = false`, empty/absent Serena dir, scoped `MEMORY_FILE_PATH`, and valid global gitignore pass with `0` findings.
 5. **`SG-DOC-05`**:
-   - True positive: nested `bun.lock`, `.opencode/bun.lock`, dual `package-lock.json` + `pnpm-lock.yaml`, `Bun.serve()`, `from "bun:sqlite"`, `#!/usr/bin/env bun`, `Deno.readTextFile()` trigger `WARN` by default.
-   - Zero false positive: comments mentioning `Bun.serve()`, `// shiftgate-ignore SG-DOC-05`, Markdown docs, `allowedRuntimes: ["node", "bun"]`, and `ignorePaths` pass with `0` findings.
+   - True positive (explicit `allowedRuntimes: ["node"]`): nested `bun.lock`, `.opencode/bun.lock`, dual `package-lock.json` + `pnpm-lock.yaml`, `Bun.serve()`, `from "bun:sqlite"`, `#!/usr/bin/env bun`, `Deno.readTextFile()` trigger `WARN`.
+   - Zero false positive: comments mentioning `Bun.serve()`, `// shiftgate-ignore SG-DOC-05`, Markdown docs, `allowedRuntimes: ["node", "bun"]`, and `ignorePaths` pass with `0` findings. A repository that ships `bun.lock` passes under the default policy, while an explicit `allowedRuntimes: ["node"]` still reports it. Sources under `third_party/`, and any `.js` file in a repository with no JS/TS toolchain, are not reported.
 6. **`SG-DOC-06`**:
    - True positive: `HANDOFF.md` >150 lines (`WARN`), `AGENTS.md` >200 lines (`WARN`), summary file >500 lines (`WARN`), summary file >100 KiB (`FAIL`).
    - Zero false positive: files within budgets pass with `0` findings.

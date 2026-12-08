@@ -13,7 +13,7 @@ Coding agents differ in how they discover instruction files above a repository. 
 In this captured run, `shiftgate doctor` identified an `AGENTS.md` above the repository root:
 
 ```text
-shiftgate doctor v0.2.3
+shiftgate doctor v0.2.4
 Target: /path/to/repo (repo root: /path/to/repo)
 
 [PASS] SG-DOC-01  L0 global instructions
@@ -66,6 +66,14 @@ node bin/shiftgate.mjs doctor
 
 `SG-DOC-05` defaults to `WARN`. Set `rules.SG-DOC-05.severity` to `"FAIL"` in
 `.shiftgate.json` to block on its findings, or use `--strict` to block on any warning.
+
+`SG-DOC-05` asks whether a repository calls a runtime its policy does not allow. The
+default policy is `["node"]`, but a repository that ships `bun.lock`, `bun.lockb`, or
+`deno.lock` is treated as declaring that runtime, so its own lockfile and API calls are
+not reported. Write `allowedRuntimes` in `.shiftgate.json` to decide instead — an
+explicit list is never extended. A repository with no JavaScript/TypeScript toolchain,
+or sources under a `vendor/` / `third_party/` directory, is not scanned for foreign
+runtime APIs at all.
 
 ### Options
 

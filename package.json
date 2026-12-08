@@ -1,6 +1,6 @@
 {
   "name": "shiftgate",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Vendor-neutral isolation doctor and lightweight handoff check for multi-agent coding repos.",
   "license": "MIT",
   "type": "module",

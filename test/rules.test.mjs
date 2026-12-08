@@ -3,7 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { after, test } from "node:test";
-import { defaultConfig } from "../lib/config.mjs";
+import { defaultConfig, mergeConfig } from "../lib/config.mjs";
 import { resolveGitExcludesFile } from "../lib/utils/git.mjs";
 import * as doc01 from "../lib/rules/doc01-l0.mjs";
 import * as doc02 from "../lib/rules/doc02-skills.mjs";
@@ -206,6 +206,44 @@ test("SG-DOC-03 zero false positives: clean ancestors and thin CLAUDE pointer", 
   assert.equal(findings.length, 0);
 });
 
+test("SG-DOC-03 accepts a thin pointer in either direction", () => {
+  const root = tempDir();
+  const home = path.join(root, "home");
+  const repoRoot = path.join(home, "Projects", "reverse");
+  write(path.join(repoRoot, ".git", "HEAD"), "ref: refs/heads/main\n");
+
+  write(path.join(repoRoot, "AGENTS.md"), "@CLAUDE.md\n");
+  write(
+    path.join(repoRoot, "CLAUDE.md"),
+    Array.from({ length: 10 }, (_, i) => `maintainer rule ${i}`).join("\n"),
+  );
+
+  assert.equal(doc03.run(makeCtx(home, repoRoot)).length, 0);
+});
+
+test("SG-DOC-03 ignores a machine-generated stub beside a maintained file", () => {
+  const root = tempDir();
+  const home = path.join(root, "home");
+  const repoRoot = path.join(home, "Projects", "generated");
+  write(path.join(repoRoot, ".git", "HEAD"), "ref: refs/heads/main\n");
+
+  write(
+    path.join(repoRoot, "AGENTS.md"),
+    [
+      "<!-- BEGIN:nextjs-agent-rules -->",
+      "## This is NOT the Next.js you know",
+      "Read the guide in node_modules/next/dist/docs/ before writing code.",
+      "<!-- END:nextjs-agent-rules -->",
+    ].join("\n"),
+  );
+  write(
+    path.join(repoRoot, "CLAUDE.md"),
+    Array.from({ length: 10 }, (_, i) => `project fact ${i}`).join("\n"),
+  );
+
+  assert.equal(doc03.run(makeCtx(home, repoRoot)).length, 0);
+});
+
 test("SG-DOC-03 symlinks: AGENTS alias accepted, independent target conflicts", () => {
   const root = tempDir();
   const home = path.join(root, "home");
@@ -370,7 +408,7 @@ test("SG-DOC-05 true positives: lockfiles, multi-lockfile dir, foreign runtime A
   write(path.join(repoRoot, "tool"), `${bunShebang}\n`);
   write(path.join(repoRoot, "src", "deno.mjs"), `${denoApi}\n`);
 
-  const findings = doc05.run(makeCtx(home, repoRoot));
+  const findings = doc05.run(makeCtx(home, repoRoot, mergeConfig({ allowedRuntimes: ["node"] })));
   const codes = codesOf(findings);
 
   assert.ok(codes.has("disallowed-lockfile"));
@@ -420,6 +458,62 @@ test("SG-DOC-05 allowlist config: allowedRuntimes and ignorePaths", () => {
 
   const findings = doc05.run(makeCtx(home, repoRoot, config));
   assert.equal(findings.length, 0);
+});
+
+test("SG-DOC-05 default policy follows the runtimes a repository declares", () => {
+  const root = tempDir();
+  const home = path.join(root, "home");
+  const repoRoot = path.join(root, "repo");
+  write(path.join(repoRoot, ".git", "HEAD"), "ref: refs/heads/main\n");
+
+  write(path.join(repoRoot, "package.json"), "{}\n");
+  write(path.join(repoRoot, "bun.lock"), "");
+  write(path.join(repoRoot, "src", "api.ts"), `${bunApi}\n`);
+
+  assert.equal(doc05.run(makeCtx(home, repoRoot)).length, 0);
+});
+
+test("SG-DOC-05 an explicit allowedRuntimes is never completed from lockfiles", () => {
+  const root = tempDir();
+  const home = path.join(root, "home");
+  const repoRoot = path.join(root, "repo");
+  write(path.join(repoRoot, ".git", "HEAD"), "ref: refs/heads/main\n");
+
+  write(path.join(repoRoot, "package.json"), "{}\n");
+  write(path.join(repoRoot, "bun.lock"), "");
+  write(path.join(repoRoot, "src", "api.ts"), `${bunApi}\n`);
+
+  const findings = doc05.run(
+    makeCtx(home, repoRoot, mergeConfig({ allowedRuntimes: ["node"] })),
+  );
+  const codes = codesOf(findings);
+  assert.ok(codes.has("disallowed-lockfile"));
+  assert.ok(codes.has("foreign-runtime-api"));
+});
+
+test("SG-DOC-05 skips vendored sources and repositories without a JS toolchain", () => {
+  const root = tempDir();
+  const home = path.join(root, "home");
+
+  const vendoredRepo = path.join(root, "vendored");
+  write(path.join(vendoredRepo, ".git", "HEAD"), "ref: refs/heads/main\n");
+  write(path.join(vendoredRepo, "package.json"), "{}\n");
+  write(path.join(vendoredRepo, "third_party", "lib", "x.js"), `${denoApi}\n`);
+  assert.equal(doc05.run(makeCtx(home, vendoredRepo)).length, 0);
+
+  // A Python project that ships a JavaScript bundle is not a Node-only repo.
+  const pythonRepo = path.join(root, "python");
+  write(path.join(pythonRepo, ".git", "HEAD"), "ref: refs/heads/main\n");
+  write(path.join(pythonRepo, "pyproject.toml"), "[project]\nname = \"x\"\n");
+  write(path.join(pythonRepo, "static", "js", "bundle.js"), `${denoApi}\n`);
+  assert.equal(doc05.run(makeCtx(home, pythonRepo)).length, 0);
+
+  // The same call in a repository that does declare a JS toolchain still counts.
+  const nodeRepo = path.join(root, "node");
+  write(path.join(nodeRepo, ".git", "HEAD"), "ref: refs/heads/main\n");
+  write(path.join(nodeRepo, "package.json"), "{}\n");
+  write(path.join(nodeRepo, "src", "x.js"), `${denoApi}\n`);
+  assert.equal(doc05.run(makeCtx(home, nodeRepo)).length, 1);
 });
 
 test("SG-DOC-06 true positives: oversized entry, handoff, summary, critical summary", () => {
