@@ -169,7 +169,7 @@ test("check passes every applicable gate on a clean non-git fixture", () => {
   assert.equal(status, 0);
   assert.equal(report.schemaVersion, "0.2");
   assert.equal(report.command, "check");
-  assert.equal(report.version, "0.2.2");
+  assert.equal(report.version, "0.2.3");
   assert.equal(report.summary.fail, 0);
   assert.equal(report.summary.warn, 0);
   assert.equal(statusOf(report, "GIT_STATE"), "SKIP");
@@ -211,6 +211,56 @@ test("TIMESTAMPS rejects an unparseable value and a future value", () => {
   const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
   const future = fixture({ updated_at: tomorrow });
   assert.equal(statusOf(check(future).report, "TIMESTAMPS"), "FAIL");
+});
+
+test("TIMESTAMPS rejects last_verified_at later than updated_at", () => {
+  const later = fixture();
+  const laterFile = path.join(later, "HANDOFF.md");
+  const laterText = fs.readFileSync(laterFile, "utf8").replace(
+    /^(updated_at: ".*")$/m,
+    '$1\nlast_verified_at: "2099-01-01T00:00:00+08:00"',
+  );
+  write(laterFile, laterText);
+  assert.equal(statusOf(check(later).report, "TIMESTAMPS"), "FAIL");
+
+  const earlier = fixture();
+  const earlierFile = path.join(earlier, "HANDOFF.md");
+  write(
+    earlierFile,
+    fs.readFileSync(earlierFile, "utf8").replace(
+      /^(updated_at: ".*")$/m,
+      '$1\nlast_verified_at: "2000-01-01T00:00:00+08:00"',
+    ),
+  );
+  assert.equal(statusOf(check(earlier).report, "TIMESTAMPS"), "PASS");
+
+  // Optional fields stay unvalidated: a free-form value is ignored, not rejected.
+  const freeform = fixture();
+  const freeformFile = path.join(freeform, "HANDOFF.md");
+  write(
+    freeformFile,
+    fs.readFileSync(freeformFile, "utf8").replace(
+      /^(updated_at: ".*")$/m,
+      "$1\nlast_verified_at: \"yesterday\"",
+    ),
+  );
+  assert.equal(statusOf(check(freeform).report, "TIMESTAMPS"), "PASS");
+});
+
+test("TIMESTAMPS warns on a stale ACTIVE handoff but not on a paused one", () => {
+  const old = new Date(Date.now() - 45 * 24 * 60 * 60 * 1000).toISOString();
+
+  const active = fixture({ status: "ACTIVE", updated_at: old });
+  assert.equal(statusOf(check(active).report, "TIMESTAMPS"), "WARN");
+
+  const paused = fixture({ status: "PAUSED", updated_at: old });
+  assert.equal(statusOf(check(paused).report, "TIMESTAMPS"), "PASS");
+
+  const fresh = fixture({ status: "ACTIVE", updated_at: new Date().toISOString() });
+  assert.equal(statusOf(check(fresh).report, "TIMESTAMPS"), "PASS");
+
+  const strict = check(active, ["--strict"]);
+  assert.equal(strict.status, 1);
 });
 
 test("VERIFY_COMMAND fails lifecycle commands and warns on unrecognised ones", () => {

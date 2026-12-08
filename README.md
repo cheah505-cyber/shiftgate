@@ -13,7 +13,7 @@ Coding agents differ in how they discover instruction files above a repository. 
 In this captured run, `shiftgate doctor` identified an `AGENTS.md` above the repository root:
 
 ```text
-shiftgate doctor v0.2.2
+shiftgate doctor v0.2.3
 Target: /path/to/repo (repo root: /path/to/repo)
 
 [PASS] SG-DOC-01  L0 global instructions
@@ -109,7 +109,7 @@ uncommitted. After the first commit, expect **0 FAIL**.
 |---|---|
 | `HANDOFF_PRESENT` | `HANDOFF.md` is a readable regular file of at most 1 MiB at the repo root |
 | `FRONTMATTER_FIELDS` | All 6 required fields present and non-empty; `status` in enum |
-| `TIMESTAMPS` | `updated_at` parses and is not in the future |
+| `TIMESTAMPS` | `updated_at` parses and is not in the future; `last_verified_at` (when ISO-8601) may not be later than `updated_at`; an `ACTIVE` handoff older than 30 days warns |
 | `VERIFY_COMMAND` | `last_verified_command` looks like a check or test, not a lifecycle command |
 | `BODY_SECTIONS` | Sections 1–3 present in order; section 2 has a numbered item |
 | `RECOVERY_PATHS` | Relative paths inside section 3 code blocks exist |

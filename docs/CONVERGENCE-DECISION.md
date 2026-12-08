@@ -50,3 +50,24 @@ Rollback for any step before step 2 is "do nothing".
 | Two public repos compete for the same keyword ("agent handoff") during the overlap | Overlap is short and AHP's traction is 1 star; do not publish new AHP marketing |
 | Level 1 inherits AHP's 26-field onboarding cliff | L1 public default is the 5–6 field `HANDOFF.md`; strict fields live behind config |
 | AHP has 3 uncommitted local files (`AGENTS.md`, `PROJECT.md`, `templates/AGENTS.md`) | Left untouched; owner decides when AHP is retired |
+
+## 7. AHP gate parity (decided 2026-12-08)
+
+AHP specified 12 gates. After retirement, each one is either carried, deliberately
+dropped, or deferred to Level 2. Recorded here so the question is not re-opened from
+memory.
+
+| AHP gate | Shiftgate outcome |
+|---|---|
+| `HANDOFF_SCHEMA`, `VERIFY_COMMAND`, `INDEX_MAP`, `SECRETS`, `GIT_STATE` | Carried as `FRONTMATTER_FIELDS`, `VERIFY_COMMAND`, `INDEX_LINKS`, `SECRETS`, `GIT_STATE` |
+| `CORE_FILES` (includes `PROJECT.md`) | Carried as `HANDOFF_PRESENT` for a three-file contract. `PROJECT.md` is dropped: a fourth file raises onboarding cost and duplicates what `INDEX.md` and `HANDOFF.md` already hold |
+| `HANDOFF_BODY` (8 sections) | Carried as `BODY_SECTIONS` with 3 required sections plus optional ones. Eight sections is a workspace convention, not a public default |
+| `HANDOFF_TIME` | Carried as `TIMESTAMPS`, extended in `0.2.3` with `last_verified_at <= updated_at` and a stale-`ACTIVE` warning |
+| `HANDOFF_FRESH` | Folded into `TIMESTAMPS`: an `ACTIVE` handoff older than 30 days warns; `PAUSED` is expected to age |
+| `PROJECT_SYNC` | Dropped with `PROJECT.md`: derived-status blocks only exist to serve that file |
+| `MEMORY_LINKS` | Dropped: Shiftgate is explicitly not a memory store, so a `memory/` index is out of scope |
+| `LEASE` (leases, state machine, `MONITOR`) | Deferred to Level 2. Trigger: a seed-trial report of two agents editing one repository at once, or three teams asking for CI enforcement |
+
+Rationale: Level 1 is for a stranger in three minutes, so the contract stays at six fields
+and three sections. Anything that only makes sense for a self-managed workspace stays
+private, and concurrency control waits for evidence that it is needed.

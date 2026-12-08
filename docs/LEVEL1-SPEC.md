@@ -51,7 +51,7 @@ last_verified_command: "node --test"
 | `acceptance` | non-empty string | How the next session knows it is done |
 | `last_verified_command` | non-empty string | Must look like a check or test; lifecycle commands are rejected |
 
-Optional fields are passed through without validation. `MONITORING` and leases are Level 2 and are not in the v0.2 enum.
+Optional fields are passed through without validation. The one exception is `last_verified_at`: when it is present in ISO-8601, its ordering against `updated_at` is checked, because an ordering rule is not a format rule. A free-form value is ignored rather than rejected. `MONITORING` and leases are Level 2 and are not in the v0.2 enum.
 
 ### 2.2 Body: 3 required sections, in order
 
@@ -98,7 +98,7 @@ Text reads require regular files of at most 1 MiB. An unreadable or oversized
 |---|---|---|
 | `HANDOFF_PRESENT` | `HANDOFF.md` is readable at the repo root and meets the text-read limits | `FAIL` |
 | `FRONTMATTER_FIELDS` | All 6 required fields present and non-empty; `status` in enum | `FAIL` |
-| `TIMESTAMPS` | `updated_at` parses; not in the future | `FAIL` |
+| `TIMESTAMPS` | `updated_at` parses; not in the future. `last_verified_at`, when present in ISO-8601, may not be later than `updated_at`. An `ACTIVE` handoff older than 30 days warns | `FAIL` for a bad or future timestamp and for the ordering violation; `WARN` for a stale `ACTIVE` handoff |
 | `VERIFY_COMMAND` | `last_verified_command` is not `init`, `coldread`, or a lifecycle command; looks like a check or test | `FAIL` for lifecycle, `WARN` for unrecognised |
 | `BODY_SECTIONS` | §1–§3 present, in order; §2 has a numbered item | `FAIL` |
 | `RECOVERY_PATHS` | Every path inside §3 code blocks that is expressed relative to the repo root exists. Absolute paths and `~/`-prefixed paths are not checked, because they usually point outside the repository | `FAIL` |
