@@ -1,7 +1,7 @@
 ---
 handoff_version: "2"
 status: "PAUSED"
-updated_at: "2026-12-08T15:12:00+08:00"
+updated_at: "2026-12-08T15:20:20+08:00"
 work_unit_id: "SG-010-DOC03-SAFETY-DRAFT"
 phase: "workspace flattened into _control; doctor is clean on this host; pilot and AHP cleanup remain"
 owner: "none"
@@ -11,9 +11,9 @@ active_branch: "main"
 current_file: "HANDOFF.md"
 next_action_file: "HANDOFF.md"
 next_action_anchor: "## 2. Next Action & Acceptance"
-next_action: "Delete the superseded projects-workspace repository once the owner grants the delete_repo scope, then collect pilot replies"
-acceptance: "projects-workspace is gone and only the canonical control-plane repository remains; 5 participants return a filled or deleted instruction-sources record with evidence types"
-last_verified_at: "2026-12-08T15:12:00+08:00"
+next_action: "Collect pilot replies from the GitHub discussion and the dev.to thread, recording each participant's evidence types and label changes"
+acceptance: "5 participants return a filled or explicitly deleted instruction-sources record, each observed entry names an evidence type, and reviewer label checks are recorded"
+last_verified_at: "2026-12-08T15:20:20+08:00"
 last_verified_command: "node --test"
 started_at: "none"
 touched_paths: "none"
@@ -105,6 +105,7 @@ In shells spawned by the ZCode AppImage, mise shims fail with `ZCode.AppImage is
 
 ## 4. Last Verification
 
+- 2026-12-08 after the duplicate was deleted: `gh repo list` → 5 repositories (`agent-handoff-protocol` archived, `epl-pro`, `projects-agent-workspace`, `security-learning`, `shiftgate`); `gh repo view projects-workspace` → could not resolve, so the deletion took effect; the canonical `projects-agent-workspace` is active and unchanged at its last push.
 - 2026-12-08 control-plane consolidation: `git rev-parse --show-toplevel` in `_control` → `_control`; `python -m unittest discover -s tests` → 40 tests OK (with `PYTHONEXECUTABLE` absent, because this ZCode session makes `sys.executable` report the AppImage path); push `3ec8344..c18d862` then `c18d862..311e55c` to `projects-agent-workspace`; CI run on `311e55c` → success on both `tests (ubuntu-latest)` and `tests (windows-latest)`; `gh repo view projects-workspace` → `isArchived=true` with the SUPERSEDED description; `~/Projects` contains only `网安`, `_control`, `shiftgate`.
 - 2026-12-08 AHP cleanup and control-plane remote: `git format-patch` exported `9278618` (27 KB); a fresh clone of the archived remote at `74d07bd` accepted it with `git apply --check` (restore drill); `~/Projects/开源项目` removed and `~/Projects` stayed clean; `gh repo view cheah505-cyber/projects-workspace` → `private=true`; the remote tree has 15 blobs, only `.gitignore` and `_control/`, and 0 paths under the child repositories. Secret-pattern scan over the 15 tracked files found no matches.
 - 2026-12-08 workspace flattening (Node 24.23.0): no `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md` remains at `~/Projects`; `doctor --no-host` from `shiftgate`, `网安`, and `_control` each reports `0 FAIL, 0 WARN, 3 PASS, 3 SKIP`; full `doctor` from `shiftgate` reports `0 FAIL, 0 WARN, 6 PASS` (the long-standing parent warning is gone); `check . --strict` in `shiftgate` still `0 FAIL, 0 WARN, 9 PASS`. Backup at `/home/will/backups/projects-governance-2026-12-08.tar.gz` (14 files, 40 KB). `网安`: `check-memory.mjs` → 0 FAIL, 0 WARN; `check_handoff.py` → strict closure PASS after pushing `5c7304c`; the old `../tools/` path fails as expected. `_control` has no remote, so its history is local-only.
@@ -136,7 +137,7 @@ In shells spawned by the ZCode AppImage, mise shims fail with `ZCode.AppImage is
 - Removing the `~/.codex/skills` symlinks assumes Codex reads `~/.agents/skills`; targets are recorded in this session's report, and the Omarchy installer may recreate them on upgrade.
 - Publishing needs an OTP because the npm account uses `auth-and-writes` 2FA; it must be entered by the owner in their own terminal and never shared in chat.
 - The 2026-12-08 flattening removes the long-standing `SG-DOC-03` parent warning on this machine; `doctor` and `doctor --strict` now exit 0 here. Any agent session started before the move may still hold the old parent rules in context until it restarts.
-- `projects-workspace` is archived but not yet deleted: `gh repo delete` needs the `delete_repo` scope, which this token lacks. Its content is fully preserved in `projects-agent-workspace` (22 blobs), so deletion is safe once the owner grants the scope.
+- The owner deleted the superseded `projects-workspace` repository, so the account is back to five repositories (four active, one archived). The canonical control plane is unchanged.
 - `~/Projects` is a plain container: the only git repository under it is `_control`, whose private remote is `cheah505-cyber/projects-agent-workspace`. `projects-workspace` is archived as a superseded duplicate. `_control` runs its own CI (ubuntu + windows).
 - The AI safety document is a draft. It has not been approved, implemented, or validated with users.
 - Existing open risks remain: AHP retirement approval, Reddit/browser verification limits, and deferred `SG-DOC-01` / `02` / `04` heuristics.
