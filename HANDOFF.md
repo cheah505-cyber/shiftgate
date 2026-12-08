@@ -1,9 +1,9 @@
 ---
 handoff_version: "2"
 status: "PAUSED"
-updated_at: "2026-12-08T14:33:29+08:00"
+updated_at: "2026-12-08T14:36:15+08:00"
 work_unit_id: "SG-010-DOC03-SAFETY-DRAFT"
-phase: "0.2.2 prepared and pushed but unpublished; handoff-record pilot needs external participants"
+phase: "0.2.2 prepared (unpublished); pilot call posted on GitHub, dev.to reply still pending"
 owner: "none"
 session_id: "none"
 lease_until: "none"
@@ -11,9 +11,9 @@ active_branch: "main"
 current_file: "HANDOFF.md"
 next_action_file: "HANDOFF.md"
 next_action_anchor: "## 2. Next Action & Acceptance"
-next_action: "Owner publishes 0.2.2 from f4ffde0 with the npm OTP, then recruits 5 pilot participants from the people who already replied on dev.to"
-acceptance: "npm serves 0.2.2 with the new template and 5 participants return a filled or explicitly empty instruction-sources record with evidence types; no release beyond 0.2.2 happens without separate approval"
-last_verified_at: "2026-12-08T14:33:29+08:00"
+next_action: "Post the prepared dev.to reply once the browser extension reconnects, then wait for the 5 pilot replies"
+acceptance: "The dev.to reply is published and verified; 5 participants return a filled or explicitly deleted instruction-sources record with evidence types; no release beyond 0.2.2 without separate approval"
+last_verified_at: "2026-12-08T14:36:15+08:00"
 last_verified_command: "node --test"
 started_at: "none"
 touched_paths: "none"
@@ -49,6 +49,7 @@ stale_after_minutes: "none"
 
 ## 1. Pause Point
 
+- 2026-12-08: Pilot recruitment started. A version-agnostic call was posted to [Discussion #1](https://github.com/cheah505-cyber/shiftgate/discussions/1#discussioncomment-20225781) (comment verified through the GraphQL API: one comment, author `cheah505-cyber`, body matches). It points at `templates/HANDOFF.md` on `main` rather than a published npm version, so it does not depend on 0.2.2 being live. The prepared dev.to reply to [3o3op](https://dev.to/willcheah/comment/3o3op) was **not** posted: the paired Chrome extension went offline twice and could not reconnect.
 - 2026-12-08: `0.2.2` is prepared and pushed as `f4ffde0` but **not published**: version in `package.json` and `lib/config.mjs`, 3 test assertions, 2 `INDEX.md` labels, and the README sample re-captured with the 0.2.2 CLI (byte-identical to the documented block). `node --test` → 89 pass; `npm pack --dry-run` → 21 files, CLI mode 0755. Session temporary directories under `/tmp` (clone, patch, tarballs, fixtures, npm cache) were deleted after the codex-skill rollback list was copied into the untracked `NOTES.local.md`.
 - 2026-12-08: AHP retirement is complete. The owner ran `npm deprecate agent-handoff-cli "Moved to shiftgate: https://github.com/cheah505-cyber/shiftgate"`; both published versions (`0.0.0-stage`, `0.1.1`) and the package-level field now carry it, and `latest` still resolves to `0.1.1` (nothing was unpublished or deleted). `cheah505-cyber/agent-handoff-protocol` is archived (`isArchived=true`); its README pointer stays readable and is now accurate. Rollback if ever needed: unarchive the repository and clear the message with `npm deprecate agent-handoff-cli ""`.
 - 2026-12-08: All four owner-requested follow-ups were started. (1) The live dev.to article (English only, `0` Chinese characters in its body) now carries an "Update (2026-12-08)" note under the 0.2.0 capture; `PUT /articles/5172883` → 200, the public API reports `edited_at=2026-12-08T06:25:15Z`, and the note renders on the public page while the original captured output stays as recorded. (2) `templates/HANDOFF.md` gained an optional `## 4. Instruction sources` section with `observed` / `inferred` / `unknown` labels and an explicit statement that file existence does not show loading; `README.md`, `docs/LEVEL1-SPEC.md`, and `docs/AI-SAFETY-DESIGN.md` were updated, a test was added, and `check` still does not validate the section. This is unreleased: npm 0.2.1 predates it. (3) Host fixes: `~/Projects/tools/memory-backup.mjs` restored to 0755; `~/.config/git/ignore` recreated and `core.excludesFile` set; the 8 duplicate symlinks in `~/.codex/skills` were removed after recording their targets. Host `doctor` dropped from 10 WARN to 1 WARN (the expected parent file). (4) AHP: `agent-handoff-protocol` README and README.zh-CN.md now carry an archived pointer to Shiftgate (commit `74d07bd`, pushed; the repo's own `check` passed 11 PASS / 0 FAIL on a clean tree). `npm deprecate agent-handoff-cli` could not complete because the account uses `auth-and-writes` 2FA and the CLI needs interactive web auth; the repository is not archived yet so the README claim stays true.
@@ -80,9 +81,10 @@ stale_after_minutes: "none"
 AHP is retired; `0.2.1` is public and `0.2.2` is prepared but unpublished. No further release is planned without a new approval.
 
 0. Owner: run `npm publish` from `f4ffde0` in a terminal (the `auth-and-writes` OTP is required). Then verify `npm view shiftgate version` and `npx --yes shiftgate@0.2.2 init --dry-run` shows the optional §4 section.
-1. Recruit 5 pilot participants from people who already replied on dev.to, and ask each for one real handoff: fill or explicitly empty the §4 table, name an evidence type for every `observed` entry, and say which labels they changed after review. Record zero-fill answers as results, not failures.
-2. Unchanged: continue collecting seed-trial outcomes from the Discussion, Reddit, and article comments, recording zero findings, failed runs, and per-finding labels.
-3. Outside this repository: the Omarchy installer may recreate the removed `~/.codex/skills` symlinks on upgrade; recheck `doctor` after system updates.
+1. Post the prepared reply to [3o3op](https://dev.to/willcheah/comment/3o3op) once the browser reconnects. The text invites one real handoff and says that deleting the section is a useful answer.
+2. Collect pilot answers; record how long the section took, rows filled, the evidence type per `observed` entry, and label changes. Zero-fill answers count as results.
+3. Unchanged: continue collecting seed-trial outcomes from the Discussion, Reddit, and article comments, recording zero findings, failed runs, and per-finding labels.
+4. Outside this repository: the Omarchy installer may recreate the removed `~/.codex/skills` symlinks on upgrade; recheck `doctor` after system updates.
 
 Acceptance: npm serves `0.2.2` with the new template, and the pilot records 5 participants with evidence types and reviewer label checks; no release beyond `0.2.2` happens without separate owner approval.
 
