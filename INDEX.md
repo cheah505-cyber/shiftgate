@@ -28,12 +28,13 @@ Static file map for the Shiftgate repository. Do not store dynamic progress or s
 | [docs/AI-SAFETY-DESIGN.md](./docs/AI-SAFETY-DESIGN.md) | Draft: multi-agent handoff trust boundaries, three threat scenarios, safety-option comparison, minimal next step and acceptance criteria | Read before proposing security features or changing handoff-safety wording |
 | [docs/RESEARCH-2026-12-01.md](./docs/RESEARCH-2026-12-01.md) | Sourced 2026-12-01 research on mainstream harnesses, standards, memory frameworks, and academic papers | Read when citing external harness behavior or checking `UNVERIFIED` boundaries |
 | [docs/ARTICLE-THREADS.md](./docs/ARTICLE-THREADS.md) | Comment threads maintained here, adopted from the retired AHP project; dev.to IDs, check commands, reply rules | Read before replying to a comment on any of the listed articles |
+| [docs/REPO-SURVEY-2026-12.md](./docs/REPO-SURVEY-2026-12.md) | Observational survey: `doctor` v0.2.3 over 84 public repositories, 254 findings re-verified on disk, denominators and limits | Read before citing hit counts, tuning a rule, or making claims about real-world precision |
 
 ## CLI Implementation (`shiftgate` v0.2.3 — Level 0 + Level 1)
 
 | Path | Role |
 |---|---|
-| [package.json](./package.json) | ESM package manifest (`0.2.2`, Node `>=24.0.0`, zero runtime dependencies) |
+| [package.json](./package.json) | ESM package manifest (`0.2.3`, Node `>=24.0.0`, zero runtime dependencies) |
 | [.shiftgate.json](./.shiftgate.json) | Repository dogfood config (sets the `SG-DOC-05` severity to `FAIL`) |
 | [bin/shiftgate.mjs](./bin/shiftgate.mjs) | Executable CLI entrypoint (`doctor`, `init`, `check`, `coldread`, `coldread score`) |
 | [lib/config.mjs](./lib/config.mjs) | Shared CLI `VERSION`, default config, `.shiftgate.json` loader & strict validation |
@@ -47,3 +48,4 @@ Static file map for the Shiftgate repository. Do not store dynamic progress or s
 | [lib/coldread.mjs](./lib/coldread.mjs) | Level 1 `coldread` prompt generator & 7-criterion form-only `coldread score` |
 | [templates/](./templates/) | Level 1 templates (`HANDOFF.md`, `agents-section.md`) |
 | [test/](./test/) | `node --test` suites (`rules`, `cli`, `init`, `check`, `coldread`) |
+| [tools/survey/](./tools/survey/) | Research helper for the repository survey: sample list, clone-and-run script, on-disk verifier (not published, not in CI) |
