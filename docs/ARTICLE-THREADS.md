@@ -51,10 +51,14 @@ treat their state as `UNVERIFIED` until a human opens the page.
 | LinkedIn | 安全文章（动态） | No stable post URL |
 | 安全客 | 安全文章（待审） | https://www.anquanke.com/contribute/manager |
 
-Migration notice state (2026-12-08): the three CSDN articles each carry the dated note at
-the top, confirmed on their public pages. The three 掘金 articles do **not** yet: the
-browser session there is signed out, so that edit is pending a login. Their public pages
-were read anonymously and contain no mention of Shiftgate.
+Migration notice state (2026-12-08): the three CSDN articles and the first two 掘金
+articles carry the dated note at the top, each confirmed on its public page. The third
+掘金 article (`7712966444408995874`, 10-minute demo) does **not**: after two successful
+updates in quick succession, publishing returned
+"抱歉，您的账户目前受到限制，暂时无法发布文章。" (the account is temporarily restricted
+from posting). Its draft already contains the note, so one more publish attempt after the
+restriction lifts is all that remains. Do not retry in a loop; that is what triggered the
+restriction.
 
 ## Related
 

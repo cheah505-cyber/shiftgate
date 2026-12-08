@@ -1,9 +1,9 @@
 ---
 handoff_version: "2"
 status: "PAUSED"
-updated_at: "2026-12-08T15:54:18+08:00"
+updated_at: "2026-12-08T16:10:27+08:00"
 work_unit_id: "SG-010-DOC03-SAFETY-DRAFT"
-phase: "0.2.3 prepared with the AHP parity checks; publishing waits on the owner's npm OTP"
+phase: "0.2.3 released; one 掘金 article still needs its migration note after the posting restriction lifts"
 owner: "none"
 session_id: "none"
 lease_until: "none"
@@ -11,9 +11,9 @@ active_branch: "main"
 current_file: "HANDOFF.md"
 next_action_file: "HANDOFF.md"
 next_action_anchor: "## 2. Next Action & Acceptance"
-next_action: "Add the migration note to the three 掘金 articles once the owner signs in there, then publish 0.2.3 with the npm OTP"
-acceptance: "npm serves 0.2.3 with the extended TIMESTAMPS check and 5 pilot participants return an instruction-sources record with evidence types"
-last_verified_at: "2026-12-08T15:54:18+08:00"
+next_action: "Publish the saved 掘金 draft for article 7712966444408995874 once the account restriction lifts, then check the adopted article threads"
+acceptance: "All four dev.to, three CSDN and three 掘金 articles carry the migration note; the pilot records 5 participants with evidence types"
+last_verified_at: "2026-12-08T16:10:27+08:00"
 last_verified_command: "node --test"
 started_at: "none"
 touched_paths: "none"
@@ -52,6 +52,8 @@ stale_after_minutes: "none"
 - 2026-12-08: The retired AHP checkout was cleaned up. Its one unpushed commit (`9278618`, a handoff record touching `HANDOFF.md`, `PROJECT.md`, `docs/publish-plan.md`) was exported to `/home/will/backups/ahp-9278618.patch` and verified to apply cleanly on a fresh clone of the archived remote at `74d07bd`; `~/Projects/开源项目` was then removed (6.9 MB) and the restore drill `clone + git apply --check` passed. `_control` now marks the project as retired.
 - 2026-12-08: **Corrected after the GitHub audit.** Creating a remote for the control plane was done before checking `gh repo list`, so a duplicate repository (`projects-workspace`) was created while `cheah505-cyber/projects-agent-workspace` already existed as the real control plane (created 2026-07-20, with `.gitattributes` and a ubuntu+windows CI). The local tree had lost its `.git` in the 2026-12-07 rebuild. Resolution: the git root was moved to `_control` so the repository root is the governance root (which is what `check_handoff.py` requires); `.gitattributes` and `.github/` were restored; `main` was renamed from `master`; the legacy history was joined with `git merge -s ours --allow-unrelated-histories origin/main` (commit `c18d862`, which keeps the current tree and records the old history as a parent); and the result was fast-forward pushed to `projects-agent-workspace` (`3ec8344..c18d862`), followed by `311e55c` upgrading actions to v7. CI on both ubuntu and windows is green. `projects-workspace` is archived with a description pointing at the canonical repository. `~/Projects` is now a plain container with no `.git` of its own.
 - 2026-12-08: `0.2.3` is prepared, not published. `TIMESTAMPS` now also fails when `last_verified_at` (ISO-8601) is later than `updated_at`, and warns when an `ACTIVE` handoff has not been updated for 30 days; a free-form `last_verified_at` is ignored so optional fields stay unvalidated. `docs/CONVERGENCE-DECISION.md` gained §7 mapping all 12 AHP gates to carried, dropped, or deferred, with the Level 2 trigger for leases. Version in `package.json` and `lib/config.mjs`, 3 test assertions, 2 `INDEX.md` labels and the README banner; `node --test` → 91 pass.
+- 2026-12-08: `0.2.3` is released. The owner ran `npm publish` from `5e020e4`; the registry serves `latest=0.2.3` with shasum `88d92dbcf5301028dbab539b8c813687bd107445` (identical to the local build) and `gitHead=5e020e4`. Tag `v0.2.3` is pushed and [GitHub release v0.2.3](https://github.com/cheah505-cyber/shiftgate/releases/tag/v0.2.3) is published. Cold-cache checks against purpose-built fixtures confirmed both new behaviours in the published artifact.
+- 2026-12-08: 掘金 articles 1 and 2 (`7711934164547141659`, `7712783067996291112`) now carry the migration note, confirmed on their public pages and by a changed `mtime` in the author's article list. The third (`7712966444408995874`) could not be published: after two updates the site returned "抱歉，您的账户目前受到限制，暂时无法发布文章。". Its draft already holds the note, so only a later publish remains; retrying in a loop is what triggered the limit.
 - 2026-12-08: The three CSDN articles now carry the migration note at the top (`171375930`, `171523055`, `171526305`), each confirmed on its public page after an editor save. The three 掘金 articles (`7711934164547141659`, `7712783067996291112`, `7712966444408995874`) are still unchanged: the browser session there has no `sessionid` cookie, so the editor returns `权限认证错误` and the creator list stays empty. Their anonymous pages show no Shiftgate mention.
 - 2026-12-08: The retirement is now stated on every live surface. GitHub `README.md` and `README.zh-CN.md` carry an archived notice, the repo description was updated (archived repos are read-only, so it was briefly unarchived and re-archived), the npm page shows the deprecation banner, and all three AHP articles received a dated migration note at the top. What cannot change: the README stored inside npm `agent-handoff-cli@0.1.1` is a publish-time snapshot with no Shiftgate mention, and fixing it would need a new version, which is not worth publishing.
 - 2026-12-08: AHP's article threads moved here. `docs/ARTICLE-THREADS.md` (linked from `INDEX.md`) lists the four dev.to articles with their API IDs and current comment counts, plus the CSDN, 掘金, Reddit, LinkedIn, and 安全客 channels, which stay `UNVERIFIED` because no automated check exists. Checked state: `5114702` 38 comments (latest `3o3he` says "no reply needed"), `5119922` 2, `5124228` 4, `5172883` 22 (latest `3o8a4` is an acknowledgment). No unanswered question was found, so nothing was posted.
@@ -109,6 +111,8 @@ In shells spawned by the ZCode AppImage, mise shims fail with `ZCode.AppImage is
 
 ## 4. Last Verification
 
+- 2026-12-08 `0.2.3` release: registry `latest=0.2.3`, `dist.shasum=88d92dbcf5301028dbab539b8c813687bd107445` matching `npm pack` from `5e020e4`, `gitHead=5e020e4`; in a temporary directory with an empty npm cache, `npx --yes --package shiftgate@0.2.3` produced `[FAIL] last_verified_at is later than updated_at` for a violating fixture, `[PASS]` once corrected, `[WARN] ACTIVE handoff has not been updated for 68 days (limit 30)` for an old `ACTIVE` handoff, and `[PASS]` for the same document as `PAUSED`. `gh release view v0.2.3` → published, not draft, not prerelease.
+- 2026-12-08 掘金: articles 1 and 2 render the note on their public pages (cache-busted URLs) and their `mtime` advanced; article 3's publish attempt surfaced "抱歉，您的账户目前受到限制，暂时无法发布文章。" and its `mtime` did not change. The author's article list still has 4 entries, so no duplicate was created.
 - 2026-12-08 CSDN notices: after re-publishing each of the three articles, their public pages (`171375930`, `171523055`, `171526305`) render the note as the first paragraph; the editor showed the note at the top before each save and CSDN redirected to its `creation/success` page. 掘金: anonymous GET returns 200 without a Shiftgate mention; `document.cookie` has no `sessionid`, so editing is blocked until a login.
 - 2026-12-08 retirement notices: the article API for `5114702`, `5119922`, and `5124228` each returns a body that starts with the dated note and mentions Shiftgate five times, with `edited_at` at 07:45Z; the rendered page for `5124228` shows the note above the original text; `gh api repos/.../agent-handoff-protocol` → `archived=true` with the new description; `npm view agent-handoff-cli deprecated` still returns the pointer. The npm README snapshot remains `UNVERIFIED` as a migration notice, because it has none.
 - 2026-12-08 `0.2.3` preparation (Node 24.23.0): `node --test` → 91 pass, 0 fail (two new TIMESTAMPS tests cover the ordering rule and the stale-`ACTIVE` warning); `--version` → `shiftgate 0.2.3`; the README sample is byte-identical to a fresh run on a throwaway fixture; `npm pack --dry-run` → 21 files, CLI mode 0755; the repo's own `check` still passes `TIMESTAMPS`. Not verified: publishing, CI on this commit, and `npx` from the registry.
