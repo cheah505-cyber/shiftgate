@@ -64,6 +64,19 @@ test("init creates HANDOFF.md and AGENTS.md in a fresh directory", () => {
   assert.match(result.stdout.trim().split("\n").pop(), /--dry-run/);
 });
 
+test("init template ships the optional instruction-sources record", () => {
+  const root = tempDir();
+  assert.equal(runCli(["init", root]).status, 0);
+  const handoff = read(path.join(root, "HANDOFF.md"));
+
+  assert.match(handoff, /^## 4\. Instruction sources \(optional\)$/m);
+  for (const label of ["observed", "inferred", "unknown"]) {
+    assert.ok(handoff.includes(`\`${label}\``), label);
+  }
+  assert.match(handoff, /does not show that any agent loaded it/);
+  assert.match(handoff, /unverified until the receiving agent checks it/);
+});
+
 test("init refuses to overwrite an existing HANDOFF.md without --force", () => {
   const root = tempDir();
   write(path.join(root, "HANDOFF.md"), "keep this\n");

@@ -117,6 +117,8 @@ uncommitted. After the first commit, expect **0 FAIL**.
 | `SECRETS` | High-confidence secret patterns in `AGENTS.md`, `HANDOFF.md`, `INDEX.md` |
 | `GIT_STATE` | A paused or complete handoff requires a clean tree. A mismatch between the commit and `updated_at` calendar days in UTC warns |
 
+`init` also writes an optional `## 4. Instruction sources` section into `HANDOFF.md`: a small table recording whether each instruction file was `observed`, `inferred`, or `unknown`, with an evidence type for anything marked `observed`. It records what someone actually saw; a file existing on disk does not show that an agent loaded it. `check` does not validate this section, and you can delete it.
+
 Generate a cold-read prompt and score an answer for form:
 
 ```sh

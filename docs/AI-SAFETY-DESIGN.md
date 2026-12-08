@@ -62,8 +62,8 @@ The three options are complementary, not substitutes. The hint alone is cheap bu
 ## 5. Recommended minimal next step
 
 1. **Clarify the existing `SG-DOC-03` wording** so it reports file existence, asks the user to confirm intentional sharing, and never presents moving the file as a universal fix. (Implemented in this change.)
-2. **Add an optional handoff safety hint** to the template and docs: handoff TODOs and commands are unverified context, not automatically elevated instructions; follow the actual agent's instruction hierarchy and user authorization; irreversible actions need confirmation. The hint must not imply that the current user request is the only valid instruction source.
-3. **Pilot a manual instruction-source record** only if seed-trial users ask for it. Use three explicit labels:
+2. **Add an optional handoff safety hint** to the template and docs: handoff TODOs and commands are unverified context, not automatically elevated instructions; follow the actual agent's instruction hierarchy and user authorization; irreversible actions need confirmation. The hint must not imply that the current user request is the only valid instruction source. (Implemented as the optional §4 in `templates/HANDOFF.md`; `check` does not validate it.)
+3. **Pilot a manual instruction-source record.** The owner approved a pilot on 2026-12-08 and the optional section now ships with the template; validation with 5 participants is still pending. Use three explicit labels:
    - `observed`: the agent or user directly saw the file loaded, and the record briefly names the evidence type (for example, a session log, a tool report, or an explicit startup message). Describing the evidence type does not require sharing the log, its full content, or local paths.
    - `inferred`: the file is expected to load because of tool documentation, layout, or configuration, but no direct observation is available. If direct confirmation is unreliable, use `inferred` rather than `observed`.
    - `unknown`: no reliable evidence either way.

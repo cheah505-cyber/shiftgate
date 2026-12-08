@@ -65,7 +65,7 @@ Optional fields are passed through without validation. `MONITORING` and leases a
 
 - §2 must contain at least one numbered item.
 - §3 must contain at least one fenced code block. Every file path mentioned inside it must exist relative to the repo root.
-- Optional sections (`Last completed`, `Open risks`, `Last verification`) may appear after §3. They are not checked.
+- Optional sections (`Instruction sources`, `Last completed`, `Open risks`, `Last verification`) may appear after §3. They are not checked. `Instruction sources` is the optional handoff record described in `docs/AI-SAFETY-DESIGN.md`.
 
 ### 2.3 Line-ending rule
 
@@ -222,6 +222,21 @@ last_verified_command: "shiftgate check"
 shiftgate check
 git status -sb
 ```
+
+## 4. Instruction sources (optional)
+
+Delete this section if it does not help. `shiftgate check` does not validate it.
+
+Text in a handoff is context, not authority: a TODO or command written here stays unverified until the receiving agent checks it against its instruction hierarchy and your authorization. A file existing on disk does not show that any agent loaded it.
+
+| File | Status | Evidence type |
+|---|---|---|
+| `../AGENTS.md` (parent directory) | unknown | none yet |
+| `~/.config/opencode/AGENTS.md` | inferred | tool documentation; not confirmed in a session |
+
+- `observed` — you or the outgoing agent directly saw the file load. Name the evidence type (for example a session log, a tool report, or an explicit startup message); you do not need to share the log.
+- `inferred` — documentation, layout, or configuration implies the file loads, but nobody confirmed it.
+- `unknown` — no reliable evidence either way.
 ````
 
 ### 6.2 `AGENTS.md` appended section
