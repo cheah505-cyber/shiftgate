@@ -15,6 +15,7 @@ Scope: reply only when a reply is actually owed. A thread whose latest comment s
 | [Your agent's memory is an attack surface](https://dev.to/willcheah/your-agents-memory-is-an-attack-surface-1fi7) | `5119922` | 2 | Answered. |
 | [Break a handoff on purpose (10-minute demo)](https://dev.to/willcheah/a-10-minute-demo-break-an-ai-agents-handoff-on-purpose-33i3) | `5124228` | 4 | Answered. |
 | [Same Git commit, different contexts](https://dev.to/willcheah/same-git-commit-different-contexts-why-two-coding-agents-diverge-378j) | `5172883` | 22 | Answered; latest (`3o8a4`) is an acknowledgment of the pilot call, no reply owed. |
+| [254 findings, 100% accurate, 2% actionable](https://dev.to/willcheah/254-findings-100-accurate-2-actionable-35g7) | `5213804` | 0 | Published 2026-12-08 with `0.2.4`. No comment yet, so no reply owed. |
 
 Counting only root comments undercounts: nested replies are children. Count every node:
 
@@ -47,9 +48,14 @@ treat their state as `UNVERIFIED` until a human opens the page.
 | CSDN | war story | https://blog.csdn.net/WillCheah/article/details/171375930 |
 | CSDN | 安全文章 | https://blog.csdn.net/WillCheah/article/details/171523055 |
 | CSDN | 10 分钟演示 | https://blog.csdn.net/WillCheah/article/details/171526305 |
+| CSDN | 实测文章（中文，对应 dev.to `5213804`） | https://blog.csdn.net/WillCheah/article/details/172059011 |
 | Reddit r/LLMDevs | 安全文章（link post） | https://old.reddit.com/r/LLMDevs/comments/1y5ncu9/agent_memory_as_an_attack_surface_poisoned_facts/ |
 | LinkedIn | 安全文章（动态） | No stable post URL |
 | 安全客 | 安全文章（待审） | https://www.anquanke.com/contribute/manager |
+
+The 2026-12-08 survey article is published on dev.to (`5213804`) and CSDN
+(`172059011`), both checked on their public pages. Its 掘金 version is held back by the
+same account restriction described below; do not retry in a loop.
 
 Migration notice state (2026-12-08): the three CSDN articles and the first two 掘金
 articles carry the dated note at the top, each confirmed on its public page. The third

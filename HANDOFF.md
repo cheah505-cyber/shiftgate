@@ -1,9 +1,9 @@
 ---
 handoff_version: "2"
 status: "PAUSED"
-updated_at: "2026-12-08T18:48:09+08:00"
+updated_at: "2026-12-08T19:01:56+08:00"
 work_unit_id: "SG-010-DOC03-SAFETY-DRAFT"
-phase: "0.2.4 prepared from the survey; article drafted; publish awaits the owner"
+phase: "0.2.4 released; survey article published on dev.to and CSDN; 掘金 held by the restriction"
 owner: "none"
 session_id: "none"
 lease_until: "none"
@@ -11,9 +11,9 @@ active_branch: "main"
 current_file: "HANDOFF.md"
 next_action_file: "HANDOFF.md"
 next_action_anchor: "## 2. Next Action & Acceptance"
-next_action: "Publish 0.2.4 with the owner's npm OTP, then publish the survey article to dev.to and CSDN; the 掘金 draft waits for the restriction to lift"
-acceptance: "Registry latest is 0.2.4 and matches the local build, the article's every number traces to docs/REPO-SURVEY-2026-12.md, and any further release needs separate owner approval"
-last_verified_at: "2026-12-08T18:48:09+08:00"
+next_action: "Publish the two 掘金 drafts once the account restriction lifts, and keep collecting pilot answers; nothing else is pending"
+acceptance: "The 掘金 versions are published and verified on their public pages, the pilot records 5 participants with evidence types, and any further release needs separate owner approval"
+last_verified_at: "2026-12-08T19:01:56+08:00"
 last_verified_command: "node --test"
 started_at: "none"
 touched_paths: "none"
@@ -39,27 +39,28 @@ stale_after_minutes: "none"
 
 - 2026-12-08：`0.2.3` 发布（npm + tag + GitHub Release）；工作区拍平到 `_control`；AHP 退役收尾完成。
 - 2026-12-08：84 个公开仓库实测完成，254 条命中全部在磁盘上复核，结论写入 `docs/REPO-SURVEY-2026-12.md`。
-- 2026-12-08：`0.2.4` 代码、测试与文档就绪（同批复测 254 → 17 条），尚未发布。
+- 2026-12-08：`0.2.4` 代码、测试与文档就绪（同批复测 254 → 17 条）。
+- 2026-12-08：`0.2.4` 已发布（npm latest + tag `v0.2.4` + GitHub Release）；实测文章已发于 dev.to（`5213804`）与 CSDN（`172059011`）。
 
 ## 2. 精确暂停点
 
-- 2026-12-08：0.2.4 待发布（需 owner 的 npm OTP），文章草稿待发布（需 Chrome 登录态）；掘金第三篇仍受发文限制。细节见 §1 Pause Point。
+- 2026-12-08：只剩掘金两篇草稿（等发文限制解除）与试点答复。细节见 §1 Pause Point。
 
 ## 3. 当前工作现场
 
-- 2026-12-08：工作树有未提交改动（0.2.4 的 `lib/`、`test/`、文档与版本号），提交需 owner 确认。
+- 2026-12-08：工作树有未提交的发布记录（`HANDOFF.md`、`docs/ARTICLE-THREADS.md`），提交后即清洁。
 
 ## 4. 下一动作与验收
 
-- 2026-12-08：发布 0.2.4 → 发布实测文章 → 解限后补发掘金草稿。验收标准见 §2。
+- 2026-12-08：掘金解限后补发两篇，并继续收试点答复。验收标准见 §2。
 
 ## 5. 未决与风险
 
-- 2026-12-08：掘金账号临时限制发文（草稿已存说明）；实测只覆盖 3 条仓库级规则，`parent-instruction-bubbling` 未被触发；`NVIDIA/auto-ontology` 的有意拆分无法自动判定；AI 安全设计仍是草稿。详见 §5 Open Risks。
+- 2026-12-08：掘金账号临时限制发文（两篇草稿已备好）；实测只覆盖 3 条仓库级规则，`parent-instruction-bubbling` 未被触发；`NVIDIA/auto-ontology` 的有意拆分无法自动判定；AI 安全设计仍是草稿。详见 §5 Open Risks。
 
 ## 6. 最近验证
 
-- 2026-12-08：`node --test` 96 pass；`doctor` 0 FAIL / 0 WARN；同批 84 仓复测 0.2.4 → 17 条命中 / 9 仓；`check . --strict` 仅 GIT_STATE FAIL（未提交改动），提交后应恢复 0 FAIL。
+- 2026-12-08：`node --test` 96 pass；`doctor` 0 FAIL / 0 WARN；registry `latest=0.2.4`，shasum `74eb6c6e…`，`gitHead=eb335de`；冷缓存 `npx` 实测符合新规则；两篇文章在公开页面核对通过。
 
 ## 7. 恢复命令
 
@@ -67,7 +68,7 @@ stale_after_minutes: "none"
 
 ## 1. Pause Point
 
-- **Releases**: `0.2.0` → `0.2.1` (SG-DOC-03 hint wording) → `0.2.2` (optional `## 4. Instruction sources` template section) → `0.2.3` (TIMESTAMPS extensions) are all published on npm and GitHub with annotated tags and releases. Each was verified by matching the npm `dist.shasum` against a local `npm pack` and by a cold-cache `npx` run.
+- **Releases**: `0.2.0` → `0.2.1` (SG-DOC-03 hint wording) → `0.2.2` (optional `## 4. Instruction sources` template section) → `0.2.3` (TIMESTAMPS extensions) → `0.2.4` (runtime policy and two rule fixes) are all published on npm and GitHub with annotated tags and releases. Each was verified by matching the npm `dist.shasum` against a local `npm pack` and by a cold-cache `npx` run.
 - **0.2.3 content**: `last_verified_at` later than `updated_at` now FAILs; an `ACTIVE` handoff untouched for 30 days WARNs; a free-form `last_verified_at` is ignored so optional fields stay unvalidated. `docs/CONVERGENCE-DECISION.md` §7 maps all 12 AHP gates to carried, dropped, or deferred (leases wait for Level 2, with a written trigger).
 - **Workspace flattened**: `~/Projects` is now a plain container. The only repository inside is `_control/`, whose root *is* the governance root (required by `check_handoff.py`). Its private remote is `cheah505-cyber/projects-agent-workspace`; the legacy history was joined with `git merge -s ours --allow-unrelated-histories` and fast-forward pushed. CI runs ubuntu + windows on actions v7 and is green.
 - **Mistake worth remembering**: a duplicate `projects-workspace` repository was created before checking `gh repo list`; the owner deleted it. Always list existing repositories before creating one.
@@ -78,18 +79,16 @@ stale_after_minutes: "none"
 - **Earlier dev.to work**: replies `3o86j` (intent vs. evidence) and `3o88g` (pilot invite) are published; the shiftgate article carries a dated update note while its 0.2.0 capture stays as recorded.
 - **Host hygiene**: `bin/shiftgate.mjs` executable bit restored, `~/.config/git/ignore` recreated with `core.excludesFile`, and the 8 duplicate symlinks under `~/.codex/skills` removed after recording their targets. `doctor` reports 0 WARN on this machine.
 - **84-repo survey**: `docs/REPO-SURVEY-2026-12.md` records `doctor` v0.2.3 over 84 public repositories (`tools/survey/` reproduces it). 254 findings, all 254 re-verified on disk; only 5 are worth fixing, 246 are the default `allowedRuntimes: ["node"]` policy firing on repositories that ship Bun or Deno, and 3 contradict the maintainer's intent.
-- **0.2.4 prepared, not published**: the default policy now follows the lockfiles a repository ships (an explicit `allowedRuntimes` is never extended), `foreign-runtime-api` only scans repositories with a JS/TS toolchain and skips vendored paths, and `dual-entry-conflict` accepts a pointer in either direction plus generated stubs. Re-scanning the same 84 clones gives 254 → 17 findings in 9 repositories, all 17 re-verified.
+- **0.2.4 published**: registry `latest=0.2.4`, shasum `74eb6c6e418a18a121b6d4850f1eb54ad127a2ae`, `gitHead=eb335de`, tag `v0.2.4`, GitHub Release published at 10:57Z. A cold-cache `npx` run confirms a repository shipping `bun.lock` is clean by default while an explicit `allowedRuntimes: ["node"]` still reports it. The survey article is live at [dev.to](https://dev.to/willcheah/254-findings-100-accurate-2-actionable-35g7) (`5213804`) and [CSDN](https://blog.csdn.net/WillCheah/article/details/172059011) (`172059011`); its 掘金 version is not published.
 - **This environment**: mise shims fail under the ZCode AppImage — prefix `node`/`npm` with `env -u APPIMAGE` or call the Node 24 binary directly. Python reports `sys.executable` as the AppImage path, so workspace tests need `PYTHONEXECUTABLE` absent. Browser work needs Chrome running; the extension reconnects by itself once it is.
 
 ## 2. Next Action & Acceptance
 
-`0.2.4` is prepared and the survey is written up; publishing and the pilot are what remain.
+`0.2.4` is released and the article is live on two platforms; only the 掘金 copies and the pilot remain.
 
-0. Publish `0.2.4` with the owner's npm OTP, then confirm `latest=0.2.4` and that the tarball shasum matches a local `npm pack`.
-1. Publish the survey article to dev.to (English) and CSDN (Chinese) after `0.2.4` is on the registry, so the article can cite the shipped fix. Every number must trace to `docs/REPO-SURVEY-2026-12.md`.
-2. Publish the saved 掘金 draft for `7712966444408995874` once the account restriction lifts, then the 掘金 survey article. Do not retry in a loop: repeated attempts are what triggered it.
-3. Collect pilot answers from [Discussion #1](https://github.com/cheah505-cyber/shiftgate/discussions/1#discussioncomment-20225781) and [3o88g](https://dev.to/willcheah/comment/3o88g). Record how long the section took, rows filled, the evidence type per `observed` entry, and any label changed after review. A deliberately deleted section counts as an answer.
-4. Re-run `doctor` after Omarchy upgrades: the installer may recreate the removed `~/.codex/skills` symlinks.
+0. Publish the saved 掘金 draft for `7712966444408995874` once the account restriction lifts, then the 掘金 survey article. Do not retry in a loop: repeated attempts are what triggered it.
+1. Collect pilot answers from [Discussion #1](https://github.com/cheah505-cyber/shiftgate/discussions/1#discussioncomment-20225781) and [3o88g](https://dev.to/willcheah/comment/3o88g). Record how long the section took, rows filled, the evidence type per `observed` entry, and any label changed after review. A deliberately deleted section counts as an answer.
+2. Re-run `doctor` after Omarchy upgrades: the installer may recreate the removed `~/.codex/skills` symlinks.
 
 Acceptance: registry `latest=0.2.4` matching the local build, the article's every number traceable, every listed article carries the migration note, and the pilot records 5 participants with evidence types. No further release without separate owner approval.
 
@@ -111,7 +110,8 @@ The workspace gates live one level up: `cd ../_control && python3 -m unittest di
 - 2026-12-08 articles: dev.to bodies start with the dated note (`edited_at` 07:45Z); CSDN public pages show it as the first paragraph; 掘金 articles 1 and 2 show it and their `mtime` advanced, article 3 unchanged with the restriction message captured.
 - 2026-12-08 workspace: `_control` 40 Python tests OK, its CI green on both platforms, `网安` closure PASS, and `gh repo list` shows five repositories (four active, one archived).
 - 2026-12-08 survey: 84/84 sampled repositories cloned with no failures; 17 produced findings, 67 were clean; 254 findings across 5 codes, 254/254 re-verified on disk by `tools/survey/aggregate.mjs`; `node --test` → 91 pass, `doctor` → 0 FAIL / 0 WARN, and `check . --strict` FAILs only `GIT_STATE` while the survey files are uncommitted.
-- 2026-12-08 `0.2.4` (Node 24.23.0, working tree): `node --test` → 96 pass, 0 fail; the same 84 clones re-scanned → 17 findings in 9 repositories (was 254 in 17), all 17 re-verified; `doctor` → 0 FAIL / 0 WARN, 6 PASS. Not published, so no registry or `npx` check exists yet.
+- 2026-12-08 `0.2.4`: registry `latest=0.2.4`, shasum `74eb6c6e418a18a121b6d4850f1eb54ad127a2ae` (matches a fresh `npm pack` of the published tarball), `gitHead=eb335de`, tag and GitHub Release both published; `node --test` → 96 pass; the same 84 clones re-scanned → 17 findings in 9 repositories, 17/17 re-verified; `doctor` → 0 FAIL / 0 WARN.
+- 2026-12-08 articles: dev.to `5213804` is listed by the public API and renders the table, the limits section, and the `npx --yes shiftgate@0.2.4 doctor` snippet; CSDN `172059011` shows the same title, table, and snippet on its public page. The 掘金 copies do not exist yet.
 - Earlier releases remain `UNVERIFIED` for macOS and Windows native runs; nothing in this repo assumes otherwise.
 
 ## 5. Open Risks
