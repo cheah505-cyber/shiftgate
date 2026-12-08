@@ -28,11 +28,11 @@ Static file map for the Shiftgate repository. Do not store dynamic progress or s
 | [docs/AI-SAFETY-DESIGN.md](./docs/AI-SAFETY-DESIGN.md) | Draft: multi-agent handoff trust boundaries, three threat scenarios, safety-option comparison, minimal next step and acceptance criteria | Read before proposing security features or changing handoff-safety wording |
 | [docs/RESEARCH-2026-12-01.md](./docs/RESEARCH-2026-12-01.md) | Sourced 2026-12-01 research on mainstream harnesses, standards, memory frameworks, and academic papers | Read when citing external harness behavior or checking `UNVERIFIED` boundaries |
 
-## CLI Implementation (`shiftgate` v0.2.0 — Level 0 + Level 1)
+## CLI Implementation (`shiftgate` v0.2.1 — Level 0 + Level 1)
 
 | Path | Role |
 |---|---|
-| [package.json](./package.json) | ESM package manifest (`0.2.0`, Node `>=24.0.0`, zero runtime dependencies) |
+| [package.json](./package.json) | ESM package manifest (`0.2.1`, Node `>=24.0.0`, zero runtime dependencies) |
 | [.shiftgate.json](./.shiftgate.json) | Repository dogfood config (sets the `SG-DOC-05` severity to `FAIL`) |
 | [bin/shiftgate.mjs](./bin/shiftgate.mjs) | Executable CLI entrypoint (`doctor`, `init`, `check`, `coldread`, `coldread score`) |
 | [lib/config.mjs](./lib/config.mjs) | Shared CLI `VERSION`, default config, `.shiftgate.json` loader & strict validation |
