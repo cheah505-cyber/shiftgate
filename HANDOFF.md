@@ -1,9 +1,9 @@
 ---
 handoff_version: "2"
 status: "PAUSED"
-updated_at: "2026-12-08T13:17:34+08:00"
+updated_at: "2026-12-08T13:20:30+08:00"
 work_unit_id: "SG-010-DOC03-SAFETY-DRAFT"
-phase: "takeover recorded; v0.2.1 patch approved for main, push and publish wait on owner logins"
+phase: "v0.2.1 committed locally on main (not pushed); push and publish wait on owner logins"
 owner: "none"
 session_id: "none"
 lease_until: "none"
@@ -11,9 +11,9 @@ active_branch: "main"
 current_file: "HANDOFF.md"
 next_action_file: "HANDOFF.md"
 next_action_anchor: "## 2. Next Action & Acceptance"
-next_action: "Apply the owner-approved v0.2.1 patch on main, rerun node --test, and commit; push only after the owner logs in to GitHub"
-acceptance: "node --test passes with the bump on main and check . --strict reports 0 FAIL, 0 WARN after the commit; nothing is pushed or published without the owner's login and separate approval"
-last_verified_at: "2026-12-08T13:02:31+08:00"
+next_action: "Owner logs in to GitHub in a private terminal, then push main and confirm CI before any tag"
+acceptance: "CI passes on the pushed main commit; no tag, publish, or release happens without separate owner approval"
+last_verified_at: "2026-12-08T13:20:30+08:00"
 last_verified_command: "node --test"
 started_at: "none"
 touched_paths: "none"
@@ -49,9 +49,9 @@ stale_after_minutes: "none"
 
 ## 1. Pause Point
 
-- 2026-12-08: Takeover checks on `6d0779b`: `node --test` → 88 pass. `check .` → 1 FAIL, 8 PASS, because `bin/shiftgate.mjs` lost its executable bit (index `100755`, disk `0644`) when the whole `~/Projects` tree was rewritten on 2026-12-07 21:00; no other tracked executable in the git repositories under `~/Projects` is affected. The bit was restored to 0755 with owner approval on 2026-12-08; `check .` then reports 0 FAIL, 1 WARN for the uncommitted `HANDOFF.md`. Host `doctor` now reports 10 WARN (8 `duplicate-skill-symlink` under `~/.codex/skills`, 1 `missing-global-gitignore`, 1 expected `SG-DOC-03`); `doctor --no-host` is unchanged at 0 FAIL, 1 WARN.
-- 2026-12-08: This machine has no npm or GitHub credentials after the host rebuild (`~/.npmrc` absent, `npm whoami` → ENEEDAUTH, `gh auth status` → not logged in). Registry `latest` is still 0.2.0. The main checkout has no version bump, tag, or publication.
-- 2026-12-08: The v0.2.1 bump is prepared and verified only in a throwaway clone at `/tmp/wt/shiftgate-v021` (volatile; patch at `/tmp/wt/shiftgate-v0.2.1.patch`; the owner approved applying it on `main` on 2026-12-08): version in `package.json` and `lib/config.mjs`, 3 test assertions, 2 `INDEX.md` labels, and the README sample re-captured with the 0.2.1 CLI on a throwaway fixture (paths replaced; only the banner line changed).
+- 2026-12-08: Takeover checks on `6d0779b`: `node --test` → 88 pass. `check .` → 1 FAIL, 8 PASS, because `bin/shiftgate.mjs` lost its executable bit (index `100755`, disk `0644`) when the whole `~/Projects` tree was rewritten on 2026-12-07 21:00; no other tracked executable in the git repositories under `~/Projects` is affected. The bit was restored to 0755 with owner approval on 2026-12-08; the handoff records were committed as `1797551`. Host `doctor` now reports 10 WARN (8 `duplicate-skill-symlink` under `~/.codex/skills`, 1 `missing-global-gitignore`, 1 expected `SG-DOC-03`); `doctor --no-host` is unchanged at 0 FAIL, 1 WARN.
+- 2026-12-08: This machine has no npm or GitHub credentials after the host rebuild (`~/.npmrc` absent, `npm whoami` → ENEEDAUTH, `gh auth status` → not logged in). Registry `latest` is still 0.2.0. No tag or publication has happened, and nothing was pushed.
+- 2026-12-08: With owner approval, the v0.2.1 bump is applied and committed locally as `db28cfa` (not pushed): version in `package.json` and `lib/config.mjs`, 3 test assertions, 2 `INDEX.md` labels, and the README sample re-captured with the 0.2.1 CLI on a throwaway fixture (paths replaced; only the banner line changed). It was first verified in a throwaway clone at `/tmp/wt/shiftgate-v021` (volatile); the tarball packed from `main` has the same shasum as the one installed there.
 - 2026-12-08: Unread replies from Agentic Affairs, both posted on 2026-12-07 after the last update: [3o3om](https://dev.to/willcheah/comment/3o3om) suggests trying a repository-local intent declaration together with a handoff provenance record; [3o3op](https://dev.to/willcheah/comment/3o3op) acknowledges the report format requested in [3o3hd](https://dev.to/willcheah/comment/3o3hd) with no result yet. zhang jimmy, Reid, and Papan have not replied; Olabamiji's article shows 1 comment in total. The live dev.to article still prints the old "move the file" hint. These are design comments, not completed seed trials.
 - 2026-12-07: Replied to [zhang jimmy](https://dev.to/willcheah/comment/3o3gb) about prioritizing the SG-DOC-03 hint fix and the uncommitted status of context fingerprints / optional handoff provenance, and to [Agentic Affairs](https://dev.to/willcheah/comment/3o3ge) about intentional sharing versus observed loading. Both replies were approved by the owner, remained visible after reload, and were independently readable on public comment pages. These are design discussions, not completed seed trials.
 - 2026-12-07: [Agentic Affairs suggested](https://dev.to/willcheah/comment/3o3gk) a shared, repository-local declaration of intentional parent instructions. Owner approved a reply distinguishing declared intent from actual agent loading; automated submission did not visibly complete, and the owner resolved it manually. The approved reply was subsequently visible on the public article page. This is design feedback, not an implemented feature or completed seed trial; do not repost.
@@ -71,17 +71,16 @@ stale_after_minutes: "none"
 
 ## 2. Next Action & Acceptance
 
-The owner approved this order on 2026-12-08. Each push, tag, publish, or release still needs its own approval.
+The handoff records and the bump are committed locally only. Each push, tag, publish, or release still needs its own approval.
 
-0. Apply the v0.2.1 patch on `main` (owner-approved), rerun `node --test`, and commit. If `/tmp` was cleared, redo the change from the list in §1. Refresh `updated_at` if a commit happens on another UTC day.
-1. Owner: run `gh auth login` in a private terminal. Then push `main` and confirm CI before any tag.
-2. Owner: restore npm access privately (login or official account recovery; never share passwords, OTPs, login links, or tokens in chat). Then verify `npm whoami` and publish permission read-only. Publish 0.2.1, tag, and create the GitHub release only after separate approval.
-3. Decide with the owner whether to answer Agentic Affairs (`3o3om`, `3o3op`) and whether to edit the live dev.to article. Do not repost existing comments, and do not count a reply as a completed trial.
-4. Decide with the owner whether to pilot the optional handoff record, possibly together with a repository-local intent declaration. If approved, add the optional section to `templates/HANDOFF.md` and related docs and validate it with 5 seed-trial users; do not add a static injection scanner in the next iteration.
-5. Outside this repository and owner's call: recreate the Layer-2 global gitignore, review the duplicate skill symlinks under `~/.codex/skills`, and run `gh auth login` before the next push.
-6. Unchanged: confirm AHP retirement with the owner before archiving `agent-handoff-protocol` or deprecating `agent-handoff-cli`; continue collecting seed-trial outcomes from the Discussion, Reddit, and article comments, recording zero findings, failed runs, and per-finding labels.
+0. Owner: run `gh auth login` in a private terminal, review the local commits, push `main`, and confirm CI before any tag. Refresh `updated_at` if the next `HANDOFF.md` commit happens on another UTC day.
+1. Owner: restore npm access privately (login or official account recovery; never share passwords, OTPs, login links, or tokens in chat). Then verify `npm whoami` and publish permission read-only. Publish 0.2.1, tag, and create the GitHub release only after separate approval.
+2. Decide with the owner whether to answer Agentic Affairs (`3o3om`, `3o3op`) and whether to add a dated update note to the live dev.to article once 0.2.1 is on npm. Do not repost existing comments, and do not count a reply as a completed trial.
+3. Decide with the owner whether to pilot the optional handoff record, possibly together with a repository-local intent declaration. If approved, add the optional section to `templates/HANDOFF.md` and related docs and validate it with 5 seed-trial users; do not add a static injection scanner in the next iteration.
+4. Outside this repository and owner's call: recreate the Layer-2 global gitignore and review the duplicate skill symlinks under `~/.codex/skills`; both wait for the owner to confirm the exact changes.
+5. Unchanged: confirm AHP retirement with the owner before archiving `agent-handoff-protocol` or deprecating `agent-handoff-cli`; continue collecting seed-trial outcomes from the Discussion, Reddit, and article comments, recording zero findings, failed runs, and per-finding labels.
 
-Acceptance: `node --test` passes on `main` with the bump, and `check . --strict` reports 0 FAIL, 0 WARN after the bump commit; CI passes on the pushed commit before any tag; no publish happens without a separate owner approval. For any handoff-record pilot, each `observed` entry names an evidence type and reviewers do not treat a label as proof.
+Acceptance: CI passes on the pushed `main`; no tag, publish, or release happens without a separate owner approval. For any handoff-record pilot, each `observed` entry names an evidence type and reviewers do not treat a label as proof.
 
 ## 3. Recovery Commands
 
@@ -96,6 +95,7 @@ In shells spawned by the ZCode AppImage, mise shims fail with `ZCode.AppImage is
 
 ## 4. Last Verification
 
+- 2026-12-08 on `main` at `db28cfa` (clean tree, Node 24.23.0): `node --test` → 88 pass, 0 fail; `check . --strict` → 0 FAIL, 0 WARN, 9 PASS (exit 0); `doctor --no-host --strict` → 0 FAIL, 1 WARN, 2 PASS, 3 SKIP (exit 1, the expected parent file on this machine); `./bin/shiftgate.mjs --version` → `shiftgate 0.2.1`. Before the bump commit the same tree reported `check .` → 1 FAIL (bump files uncommitted), and the tarball packed from `main` had shasum `5f2abd03dcebc413bba8221f41bc10cc19d22fd6`, identical to the clone's. CI has not run on `1797551` or `db28cfa`, and the v2 handoff check fails only on `main` being ahead of upstream.
 - 2026-12-08 on the main checkout at `6d0779b` (dirty: `HANDOFF.md`, `bin/shiftgate.mjs` mode), Node 24.23.0: `node --test` → 88 pass, 0 fail, 0 skipped; `check .` → 1 FAIL, 0 WARN, 8 PASS (exit 1), `GIT_STATE` naming `bin/shiftgate.mjs`; `doctor --no-host` → 0 FAIL, 1 WARN, 2 PASS, 3 SKIP (exit 0); host `doctor` → 0 FAIL, 10 WARN, 3 PASS (exit 0); `./bin/shiftgate.mjs --version` → permission denied (exit 126) before the bit was restored, then `shiftgate 0.2.0` after, with `check .` → 0 FAIL, 1 WARN, 8 PASS (exit 0); `git fsck` → no errors; `git ls-remote origin` → `main` at `6d0779b`; GitHub Actions on `6d0779b` → success.
 - 2026-12-08 in the throwaway clone with the v0.2.1 bump: `node --test` → 88 pass; after a local scratch commit there, `check --strict` → 0 FAIL, 0 WARN, 9 PASS and `doctor --no-host --strict` → 0 FAIL, 0 WARN, 3 PASS, 3 SKIP; `npm pack --dry-run` → 21 files with the CLI at mode 0755; installing `shiftgate-0.2.1.tgz` into a temporary project → `shiftgate 0.2.1`. CI, `npx` from the registry, and macOS/Windows remain UNVERIFIED for the bump.
 - 2026-12-04 pre-release read-only check: `node --test` → 88 pass, 0 fail, 0 skipped; `node bin/shiftgate.mjs check . --strict` on clean `49771eb` → 9 PASS, 0 WARN, 0 FAIL; [GitHub Actions](https://github.com/cheah505-cyber/shiftgate/actions/runs/47243728750) on that commit → success. `npm pack --dry-run --ignore-scripts --json` listed 21 files including the CLI. `npm whoami` → E401; owner could not receive email OTP.
@@ -112,7 +112,7 @@ In shells spawned by the ZCode AppImage, mise shims fail with `ZCode.AppImage is
 
 ## 5. Open Risks
 
-- `/tmp/wt/shiftgate-v021` and its patch are volatile and will not survive a reboot or a `/tmp` cleanup.
+- `main` holds local commits that `origin/main` does not have (bump `db28cfa` plus handoff records); CI has not run on them, and the v2 handoff check cannot close until they are pushed.
 - npm email OTP is not being received and this machine now has no npm or GitHub credentials, so publishing, pushing, and `gh`-based checks are blocked until the owner logs in privately. New seed-trial users on npm 0.2.0, and readers of the published dev.to article, still see the old "move the file" hint until 0.2.1 is released.
 - The parent `SG-DOC-03` warning in this checkout is expected because `/home/will/Projects/AGENTS.md` exists; it is not caused by this change.
 - `check --strict` will keep failing while the task files are uncommitted. This is expected and must not be reported as a clean closed loop.
