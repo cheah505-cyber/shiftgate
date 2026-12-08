@@ -27,6 +27,7 @@ Static file map for the Shiftgate repository. Do not store dynamic progress or s
 | [docs/DESIGN-AND-STRATEGY.md](./docs/DESIGN-AND-STRATEGY.md) | Naming, 1a–1d architecture, 6 seed `doctor` rules, Open-Core strategy, trade-offs | Read when designing CLI specs, naming, or commercial boundaries |
 | [docs/AI-SAFETY-DESIGN.md](./docs/AI-SAFETY-DESIGN.md) | Draft: multi-agent handoff trust boundaries, three threat scenarios, safety-option comparison, minimal next step and acceptance criteria | Read before proposing security features or changing handoff-safety wording |
 | [docs/RESEARCH-2026-12-01.md](./docs/RESEARCH-2026-12-01.md) | Sourced 2026-12-01 research on mainstream harnesses, standards, memory frameworks, and academic papers | Read when citing external harness behavior or checking `UNVERIFIED` boundaries |
+| [docs/ARTICLE-THREADS.md](./docs/ARTICLE-THREADS.md) | Comment threads maintained here, adopted from the retired AHP project; dev.to IDs, check commands, reply rules | Read before replying to a comment on any of the listed articles |
 
 ## CLI Implementation (`shiftgate` v0.2.2 — Level 0 + Level 1)
 
