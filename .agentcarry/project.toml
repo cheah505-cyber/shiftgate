@@ -1,0 +1,5 @@
+# AgentCarry project manifest (committed to Git; never put secrets or local runtime DB here)
+schema_version = 1
+project_id = "ac_proj_e1d647642f9e4243bd5c8c748fafafcf"
+slug = "shiftgate"
+token_budget = 2400
