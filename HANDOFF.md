@@ -1,7 +1,7 @@
 ---
 handoff_version: "2"
 status: "PAUSED"
-updated_at: "2026-12-08T14:53:43+08:00"
+updated_at: "2026-12-08T14:56:43+08:00"
 work_unit_id: "SG-010-DOC03-SAFETY-DRAFT"
 phase: "workspace flattened into _control; doctor is clean on this host; pilot and AHP cleanup remain"
 owner: "none"
