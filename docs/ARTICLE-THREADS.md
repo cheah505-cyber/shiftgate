@@ -7,11 +7,11 @@ though the project is archived, so the maintenance moved here.
 Scope: reply only when a reply is actually owed. A thread whose latest comment says
 "no reply needed" stays unanswered. Never repost an existing comment.
 
-## dev.to (checked through the public API)
+## dev.to (public API and article pages)
 
-| Article | ID | Comments | State (2026-12-08) |
+| Article | ID | Comments | State (2026-12-14) |
 |---|---|---|---|
-| [0 fail / 12 contradictions (war story)](https://dev.to/willcheah/0-fail-12-contradictions-how-my-agent-memory-system-lied-to-me-on0) | `5114702` | 38 | Answered. Latest (`3o3he`, doloreskept) explicitly closes the loop: "No reply needed." |
+| [0 fail / 12 contradictions (war story)](https://dev.to/willcheah/0-fail-12-contradictions-how-my-agent-memory-system-lied-to-me-on0) | `5114702` | 42 | Heinrich's [follow-up `3p3hc`](https://dev.to/heinrichneb/comment/3p3hc) was answered in [reply `3p6ej`](https://dev.to/willcheah/comment/3p6ej), confirmed via public API. The separate `3o3he` (doloreskept) explicitly needs no reply. |
 | [Your agent's memory is an attack surface](https://dev.to/willcheah/your-agents-memory-is-an-attack-surface-1fi7) | `5119922` | 2 | Answered. |
 | [Break a handoff on purpose (10-minute demo)](https://dev.to/willcheah/a-10-minute-demo-break-an-ai-agents-handoff-on-purpose-33i3) | `5124228` | 4 | Answered. |
 | [Same Git commit, different contexts](https://dev.to/willcheah/same-git-commit-different-contexts-why-two-coding-agents-diverge-378j) | `5172883` | 22 | Answered; latest (`3o8a4`) is an acknowledgment of the pilot call, no reply owed. |
@@ -36,10 +36,11 @@ site form (`POST /comments`) with an `authenticity_token` from the reply form, a
 `comment[parent_id]` needs the numeric `data-comment-id` from the DOM, not the
 `id_code`. Posting therefore needs a signed-in browser.
 
-## Other channels (not verified from this repository)
+## Other channels
 
-These were listed in AHP's `docs/publish-plan.md`. No automated check exists here;
-treat their state as `UNVERIFIED` until a human opens the page.
+These were listed in AHP's `docs/publish-plan.md`. On 2026-12-12 the two listed
+掘金 public pages reported zero comments. CSDN (HTTP 521), Reddit (HTTP 403),
+LinkedIn (no stable URL), and 安全客 (account dashboard) are `UNVERIFIED`.
 
 | Channel | Content | Link |
 |---|---|---|
@@ -58,9 +59,16 @@ The 2026-12-08 survey article is published on dev.to (`5213804`) and CSDN
 the account restriction is still in effect, and nobody has created that draft. Only the
 older migration-note draft is saved on 掘金. Do not retry in a loop.
 
-Comment state as of 2026-12-08T11:06Z: counts are 38 / 2 / 4 / 22 / 0, and no reply is
-owed on any of them. The newest non-own comment is `3o8a4` (2026-12-08T06:59Z), which
-acknowledges the pilot call.
+On 2026-12-10 the dev.to public API confirmed reply `3og8e` under `3obk6`. The
+2026-12-12 check found the same counts (40 / 2 / 4 / 22 / 0), no follow-up to
+`3og8e`, and no reply owed. The API returned HTTP 429 for `5119922`; its
+public article page showed the same two November 26 comments.
+
+On 2026-12-14 the dev.to API showed counts 41 / 2 / 4 / 22 / 0 before the
+reply; Heinrich's `3p3hc` answered `3og8e`. Reply `3p6ej` was posted and its
+author and parent were confirmed via the API, bringing the first count to 42.
+CSDN returned HTTP 521, Reddit HTTP 403, and the 掘金 comment counts could not
+be reliably confirmed; LinkedIn and 安全客 were not checked.
 
 Migration notice state (2026-12-08): the three CSDN articles and the first two 掘金
 articles carry the dated note at the top, each confirmed on its public page. The third
