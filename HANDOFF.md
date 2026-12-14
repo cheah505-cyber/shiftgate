@@ -67,7 +67,7 @@ stale_after_minutes: "none"
 
 ## 7. 恢复命令
 
-- 2026-12-08：见 §3 的代码块；工作区门禁在 `../_control` 内运行。
+- 2026-12-14：见 §3 的代码块；工作区门禁已迁移至 AgentCarry（`ac doctor --workspace ~/Projects`），原 `../_control` 已本地退役。
 
 ## 1. Pause Point
 
@@ -106,7 +106,7 @@ node bin/shiftgate.mjs doctor
 git status -sb
 ```
 
-The workspace gates live one level up: `cd ../_control && python3 -m unittest discover -s tests` and `python3 tools/check_project_memory.py`. The handoff closure check is `python3 -I ../_control/tools/check_handoff.py`.
+Workspace-level checks are handled by AgentCarry: `ac doctor --workspace ~/Projects` and `ac prime --changed` (legacy `../_control` was retired locally on 2026-12-14; historical archive remains at `cheah505-cyber/projects-agent-workspace`).
 
 ## 4. Last Verification
 
